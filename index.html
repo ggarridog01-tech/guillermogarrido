@@ -75,7 +75,7 @@
         nav a:hover { color: var(--accent); }
 
         .hero {
-            padding: 3.5rem 5% 2.5rem;
+            padding: 3rem 5% 2.5rem;
             max-width: 1200px;
             margin: 0 auto;
             border-bottom: 1px solid var(--border);
@@ -93,7 +93,7 @@
         }
 
         .hero h1 {
-            font-size: 2.4rem;
+            font-size: 2.3rem;
             max-width: 800px;
             margin-bottom: 1rem;
             line-height: 1.2;
@@ -147,6 +147,7 @@
             cursor: pointer;
             font-size: 0.85rem;
             font-weight: 600;
+            transition: all 0.2s;
         }
 
         .filter-btn:hover, .filter-btn.active {
@@ -159,6 +160,10 @@
             max-width: 1200px;
             margin: 0 auto;
             padding: 2.5rem 5%;
+        }
+
+        .section-block {
+            margin-bottom: 3.5rem;
         }
 
         .section-title {
@@ -184,7 +189,6 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 1.5rem;
-            margin-bottom: 4rem;
         }
 
         .card {
@@ -251,6 +255,7 @@
             background: var(--bg-card);
             border-radius: 12px;
             margin-bottom: 3rem;
+            border: 1px solid var(--border);
         }
 
         .specs-box {
@@ -358,8 +363,3 @@
             <a href="#tutoriales">Tutoriales</a>
             <a href="#tendencias">Métricas</a>
         </nav>
-    </header>
-
-    <section class="hero">
-        <span class="badge">INFRAESTRUCTURA • SYSADMIN • REDES</span>
-        <h1>Actualidad de Servidores y Guías Técnicas</h1>
