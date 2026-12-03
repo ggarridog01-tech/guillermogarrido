@@ -1,394 +1,171 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ServerPulse | Actualidad de Servidores, Linux, Windows Server y Redes</title>
-    <style>
-        :root {
-            --bg-dark: #0b0f19;
-            --bg-card: #131b2e;
-            --bg-card-hover: #1a253f;
-            --bg-modal: #0f172a;
-            --accent: #38bdf8;
-            --accent-green: #10b981;
-            --accent-purple: #a855f7;
-            --text-main: #f1f5f9;
-            --text-muted: #94a3b8;
-            --border: #1e293b;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ServerPulse | Actualidad de Servidores</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; background: #0b0f19; color: #f1f5f9; line-height: 1.6; }
+header { background: #0b0f19; border-bottom: 1px solid #1e293b; padding: 16px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+.logo { font-size: 1.4rem; font-weight: bold; color: #fff; text-decoration: none; }
+.logo span { color: #38bdf8; }
+nav a { color: #94a3b8; text-decoration: none; margin-left: 20px; font-weight: 500; }
+nav a:hover { color: #38bdf8; }
+.hero { max-width: 1100px; margin: 0 auto; padding: 40px 5% 30px; border-bottom: 1px solid #1e293b; }
+.hero h1 { font-size: 2.2rem; margin-bottom: 10px; }
+.hero p { color: #94a3b8; margin-bottom: 24px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; }
+.controls input { flex: 1; min-width: 240px; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #131b2e; color: #fff; font-size: 1rem; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { background: #131b2e; border: 1px solid #1e293b; color: #94a3b8; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+.btn.active, .btn:hover { background: #38bdf8; color: #0b0f19; border-color: #38bdf8; }
+main { max-width: 1100px; margin: 0 auto; padding: 30px 5%; }
+h2 { font-size: 1.5rem; margin: 30px 0 20px; border-left: 4px solid #38bdf8; padding-left: 12px; }
+h2.tut { border-color: #a855f7; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.card { background: #131b2e; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+.card:hover { transform: translateY(-4px); border-color: #38bdf8; background: #1a253f; }
+.card.tut-card:hover { border-color: #a855f7; }
+.tag { font-size: 0.75rem; text-transform: uppercase; color: #38bdf8; font-weight: bold; margin-bottom: 8px; }
+.tut-card .tag { color: #a855f7; }
+.card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+.card p { color: #94a3b8; font-size: 0.95rem; margin-bottom: 16px; }
+.card-foot { border-top: 1px solid #1e293b; padding-top: 12px; display: flex; justify-content: space-between; font-size: 0.85rem; color: #64748b; }
+.card-foot span:last-child { color: #38bdf8; font-weight: bold; }
+.tut-card .card-foot span:last-child { color: #a855f7; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; background: #131b2e; padding: 24px; border-radius: 12px; border: 1px solid #1e293b; margin-top: 20px; }
+.stats h4 { color: #38bdf8; font-size: 1.8rem; }
+.stats p { color: #94a3b8; font-size: 0.9rem; }
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; justify-content: center; align-items: center; padding: 20px; }
+.modal-box { background: #0f172a; border: 1px solid #334155; border-radius: 12px; max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 28px; position: relative; }
+.close { position: absolute; top: 16px; right: 20px; background: #1e293b; border: none; color: #fff; font-size: 1.3rem; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; }
+.modal-box h2 { border: none; padding: 0; margin: 8px 0 16px; }
+.modal-box p, .modal-box li { color: #cbd5e1; margin-bottom: 12px; }
+.modal-box ul { margin-left: 20px; margin-bottom: 16px; }
+pre { background: #060911; border: 1px solid #1e293b; padding: 12px; border-radius: 8px; color: #38bdf8; overflow-x: auto; margin: 12px 0; font-size: 0.9rem; }
+footer { text-align: center; padding: 30px 5%; border-top: 1px solid #1e293b; color: #94a3b8; margin-top: 40px; font-size: 0.9rem; }
+footer a { color: #38bdf8; text-decoration: none; }
+</style>
+</head>
+<body>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<header>
+  <a href="#" class="logo">Server<span>Pulse</span></a>
+  <nav>
+    <a href="#noticias">Actualidad</a>
+    <a href="#tutoriales">Tutoriales</a>
+    <a href="#metricas">Métricas</a>
+  </nav>
+</header>
 
-        html {
-            scroll-behavior: smooth;
-        }
+<section class="hero">
+  <h1>Actualidad de Servidores y Guías Técnicas</h1>
+  <p>Noticias sobre centros de datos, virtualización y tutoriales prácticos de Windows Server, Linux y Redes por Guillermo Garrido.</p>
+  <div class="controls">
+    <input type="text" id="buscador" placeholder="Buscar noticias o tutoriales (ej. Linux, Windows, Proxmox, VLAN)...">
+    <div class="btns">
+      <button class="btn active" onclick="filtrar('all', this)">Todos</button>
+      <button class="btn" onclick="filtrar('noticias', this)">Actualidad</button>
+      <button class="btn" onclick="filtrar('linux', this)">Linux</button>
+      <button class="btn" onclick="filtrar('windows', this)">Windows Server</button>
+      <button class="btn" onclick="filtrar('redes', this)">Redes</button>
+    </div>
+  </div>
+</section>
 
-        body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
+<main>
+  <p id="vacio" style="display:none; text-align:center; padding:30px; background:#131b2e; border-radius:12px;">No se encontraron resultados para tu búsqueda.</p>
 
-        header {
-            background-color: #0b0f19;
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+  <h2 id="noticias">Últimas Novedades en Servidores</h2>
+  <div class="grid">
+    <div class="card" data-cat="noticias" onclick="abrir('a1')">
+      <div>
+        <div class="tag">Hardware & IA</div>
+        <h3>Refrigeración líquida directa en racks de alta densidad</h3>
+        <p>El aumento térmico de los procesadores modernos impulsa el reemplazo de la refrigeración por aire en centros de datos.</p>
+      </div>
+      <div class="card-foot"><span>Infraestructura</span><span>Leer artículo →</span></div>
+    </div>
 
-        .logo {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--text-main);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+    <div class="card" data-cat="noticias linux" onclick="abrir('a2')">
+      <div>
+        <div class="tag">Virtualización • Linux</div>
+        <h3>Migración hacia Proxmox VE y KVM tras cambios en licencias</h3>
+        <p>Administradores adoptan soluciones hiperconvergentes open source para mantener alta disponibilidad sin costos elevados.</p>
+      </div>
+      <div class="card-foot"><span>Virtualización</span><span>Leer artículo →</span></div>
+    </div>
 
-        .logo span {
-            color: var(--accent);
-        }
+    <div class="card" data-cat="noticias windows" onclick="abrir('a3')">
+      <div>
+        <div class="tag">Windows Server</div>
+        <h3>Novedades de Windows Server 2025: Hotpatching y SMB sobre QUIC</h3>
+        <p>Permite aplicar parches de seguridad sin reiniciar el servidor y conectar carpetas cifradas sin VPN tradicional.</p>
+      </div>
+      <div class="card-foot"><span>Microsoft</span><span>Leer artículo →</span></div>
+    </div>
 
-        .status-dot {
-            height: 10px;
-            width: 10px;
-            background-color: var(--accent-green);
-            border-radius: 50%;
-            display: inline-block;
-            box-shadow: 0 0 8px var(--accent-green);
-        }
+    <div class="card" data-cat="noticias redes" onclick="abrir('a4')">
+      <div>
+        <div class="tag">Almacenamiento & Redes</div>
+        <h3>Adopción masiva de NVMe sobre TCP (NVMe-oF)</h3>
+        <p>Conecta arreglos flash de ultra velocidad usando infraestructura Ethernet estándar con latencia mínima.</p>
+      </div>
+      <div class="card-foot"><span>Storage</span><span>Leer artículo →</span></div>
+    </div>
+  </div>
 
-        nav a {
-            color: var(--text-muted);
-            text-decoration: none;
-            margin-left: 20px;
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
+  <h2 id="tutoriales" class="tut">Tutoriales Prácticos (SysAdmin)</h2>
+  <div class="grid">
+    <div class="card tut-card" data-cat="windows" onclick="abrir('t1')">
+      <div>
+        <div class="tag">Tutorial • Windows Server</div>
+        <h3>Configurar Active Directory y DNS desde cero</h3>
+        <p>Guía paso a paso con PowerShell para promover un controlador de dominio y configurar DNS interno.</p>
+      </div>
+      <div class="card-foot"><span>Guía Práctica</span><span>Ver tutorial →</span></div>
+    </div>
 
-        nav a:hover {
-            color: var(--accent);
-        }
+    <div class="card tut-card" data-cat="linux" onclick="abrir('t2')">
+      <div>
+        <div class="tag">Tutorial • Linux Server</div>
+        <h3>Hardening inicial en Ubuntu/Debian: SSH, UFW y Fail2Ban</h3>
+        <p>Asegura tu servidor Linux recién instalado bloqueando acceso root y ataques de fuerza bruta.</p>
+      </div>
+      <div class="card-foot"><span>Seguridad</span><span>Ver tutorial →</span></div>
+    </div>
 
-        .hero {
-            padding: 3rem 5% 2.5rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            border-bottom: 1px solid var(--border);
-        }
+    <div class="card tut-card" data-cat="redes" onclick="abrir('t3')">
+      <div>
+        <div class="tag">Tutorial • Redes</div>
+        <h3>Segmentación de redes mediante VLANs y enlaces Trunk</h3>
+        <p>Aísla el tráfico de servidores, administración y usuarios en switches administrables 802.1Q.</p>
+      </div>
+      <div class="card-foot"><span>Networking</span><span>Ver tutorial →</span></div>
+    </div>
+  </div>
 
-        .badge {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.15);
-            color: var(--accent);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
+  <h2 id="metricas">Métricas Clave del Sector</h2>
+  <div class="stats">
+    <div><h4>99.999%</h4><p>Disponibilidad Tier IV en infraestructuras críticas.</p></div>
+    <div><h4>&lt; 1.15 PUE</h4><p>Eficiencia energética objetivo en data centers modernos.</p></div>
+    <div><h4>400GbE</h4><p>Velocidad troncal en expansión dentro de racks.</p></div>
+    <div><h4>Linux</h4><p>Sistema operativo en más del 90% de cargas en la nube.</p></div>
+  </div>
+</main>
 
-        .hero h1 {
-            font-size: 2.3rem;
-            max-width: 800px;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
+<div class="modal" id="modal" onclick="if(event.target===this) cerrar()">
+  <div class="modal-box">
+    <button class="close" onclick="cerrar()">&times;</button>
+    <div id="contenidoModal"></div>
+  </div>
+</div>
 
-        .hero p {
-            color: var(--text-muted);
-            max-width: 680px;
-            font-size: 1.05rem;
-            margin-bottom: 2rem;
-        }
+<footer>
+  © 2026 ServerPulse — Creado por <strong>Guillermo Garrido</strong> (<a href="https://github.com" target="_blank">@ggarridog01-tech</a>)
+</footer>
 
-        .controls-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .search-box {
-            flex: 1;
-            min-width: 260px;
-        }
-
-        .search-box input {
-            width: 100%;
-            padding: 12px 16px;
-            border-radius: 8px;
-            border: 1px solid #334155;
-            background-color: var(--bg-card);
-            color: var(--text-main);
-            font-size: 0.95rem;
-            outline: none;
-        }
-
-        .search-box input:focus {
-            border-color: var(--accent);
-        }
-
-        .filter-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .filter-btn {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            padding: 8px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .filter-btn:hover, .filter-btn.active {
-            background-color: var(--accent);
-            color: #0b0f19;
-            border-color: var(--accent);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2.5rem 5%;
-        }
-
-        .section-block {
-            margin-bottom: 3.5rem;
-        }
-
-        .section-title {
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            scroll-margin-top: 80px;
-        }
-
-        .section-title::before {
-            content: "";
-            display: block;
-            width: 4px;
-            height: 24px;
-            background: var(--accent);
-            border-radius: 2px;
-        }
-
-        .section-title.tutorial-title::before {
-            background: var(--accent-purple);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            cursor: pointer;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            background-color: var(--bg-card-hover);
-            border-color: var(--accent);
-        }
-
-        .card.tutorial-card:hover {
-            border-color: var(--accent-purple);
-        }
-
-        .card-tag {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--accent);
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .tutorial-card .card-tag {
-            color: var(--accent-purple);
-        }
-
-        .card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.75rem;
-            color: var(--text-main);
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-            color: #64748b;
-            border-top: 1px solid var(--border);
-            padding-top: 1rem;
-        }
-
-        .read-more {
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        .tutorial-card .read-more {
-            color: var(--accent-purple);
-        }
-
-        .empty-msg {
-            display: none;
-            text-align: center;
-            padding: 3rem;
-            color: var(--text-muted);
-            background: var(--bg-card);
-            border-radius: 12px;
-            margin-bottom: 3rem;
-            border: 1px solid var(--border);
-        }
-
-        .specs-box {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 2rem;
-        }
-
-        .stat-item h4 {
-            color: var(--accent);
-            font-size: 1.8rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .stat-item p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal-content {
-            background-color: var(--bg-modal);
-            border: 1px solid #334155;
-            border-radius: 14px;
-            max-width: 750px;
-            width: 100%;
-            max-height: 85vh;
-            overflow-y: auto;
-            padding: 2rem;
-            position: relative;
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 1.2rem;
-            right: 1.5rem;
-            background: #1e293b;
-            border: none;
-            color: var(--text-main);
-            font-size: 1.4rem;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            cursor: pointer;
-        }
-
-        .modal-body h2 {
-            font-size: 1.7rem;
-            margin: 0.5rem 0 1rem;
-            line-height: 1.3;
-        }
-
-        .modal-body p {
-            color: #cbd5e1;
-            margin-bottom: 1rem;
-        }
-
-        .modal-body h4 {
-            color: var(--accent);
-            margin: 1.5rem 0 0.5rem;
-            font-size: 1.1rem;
-        }
-
-        .modal-body ul {
-            margin-left: 1.5rem;
-            margin-bottom: 1rem;
-            color: #cbd5e1;
-        }
-
-        .modal-body li {
-            margin-bottom: 0.4rem;
-        }
-
-        pre {
-            background-color: #060911;
-            border: 1px solid #1e293b;
-            padding: 1rem;
-            border-radius: 8px;
-            overflow-x: auto;
-            color: #38bdf8;
-            font-family: Consolas, monospace;
-            font-size: 0.9rem;
-            margin: 1rem 0;
-        }
-
-        footer {
-            text-align: center;
-            padding: 2.5rem 5%;
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-top: 2rem;
-        }
-
-        footer a {
-            color: var(--accent);
-            text-decoration: none;
+<script>
+const datos = {
+  a1: { tag: "Hardware & IA", titulo: "Refrigeración líquida directa en racks de alta densidad", html: "<p>Los procesadores modernos superan los 400W por socket, llevando el enfriamiento por aire a su límite.</p><ul><li><strong>Direct-to-Chip:</strong> Placas frías sobre CPU/GPU retiran hasta el 80% del calor.</li><li><strong>Mayor densidad:</strong> Permite racks de más de 50 kW sin puntos calientes.</li></ul>" },
