@@ -168,4 +168,106 @@ footer a { color: #38bdf8; text-decoration: none; }
 
 <script>
 const datos = {
-  a1: { tag: "Hardware & IA", titulo: "Refrigeración líquida directa en racks de alta densidad", html: "<p>Los procesadores modernos superan los 400W por socket, llevando el enfriamiento por aire a su límite.</p><ul><li><strong>Direct-to-Chip:</strong> Placas frías sobre CPU/GPU retiran hasta el 80% del calor.</li><li><strong>Mayor densidad:</strong> Permite racks de más de 50 kW sin puntos calientes.</li></ul>" },
+  a1: {
+    tag: "Hardware & IA",
+    titulo: "Refrigeración líquida directa en racks de alta densidad",
+    texto: "Los procesadores modernos superan los 400W por socket, llevando el enfriamiento por aire a su límite. La refrigeración Direct-to-Chip lleva placas frías directamente sobre CPU y GPU retirando hasta el 80% del calor.",
+    codigo: "Ventajas: Reducción del PUE (< 1.15) y racks de más de 50 kW sin puntos calientes."
+  },
+  a2: {
+    tag: "Virtualización • Linux",
+    titulo: "Migración hacia Proxmox VE y KVM",
+    texto: "Basado en Debian Linux, Proxmox combina máquinas virtuales KVM y contenedores LXC bajo una interfaz web centralizada con soporte nativo para clústeres de Alta Disponibilidad (HA), ZFS y Ceph.",
+    codigo: "qm list   # Listar máquinas virtuales activas en nodo Proxmox"
+  },
+  a3: {
+    tag: "Windows Server",
+    titulo: "Novedades de Windows Server 2025",
+    texto: "Microsoft incorpora Hotpatching para aplicar parches de seguridad sin reiniciar el servidor, además de SMB sobre QUIC para conectar carpetas compartidas cifradas sobre TLS 1.3 (puerto UDP 443) sin VPN.",
+    codigo: "Get-ComputerInfo | Select-Object WindowsProductName, OsBuildNumber"
+  },
+  a4: {
+    tag: "Almacenamiento & Redes",
+    titulo: "Adopción masiva de NVMe sobre TCP (NVMe-oF)",
+    texto: "Permite transportar comandos NVMe directamente sobre redes Ethernet estándar (25GbE/100GbE) evitando los altos costos de switches Fibre Channel dedicados.",
+    codigo: "nvme discover -t tcp -a 10.10.10.50 -s 4420"
+  },
+  t1: {
+    tag: "Tutorial • Windows Server",
+    titulo: "Configurar Active Directory y DNS desde cero",
+    texto: "1. Configura una IP estática en el servidor y apunta el DNS preferido a 127.0.0.1. 2. Instala los roles y promueve el controlador de dominio ejecutando en PowerShell:",
+    codigo: "Install-WindowsFeature -Name AD-Domain-Services, DNS -IncludeManagementTools\nInstall-ADDSForest -DomainName 'empresa.local' -InstallDns:$true"
+  },
+  t2: {
+    tag: "Tutorial • Linux Server",
+    titulo: "Hardening inicial en Ubuntu/Debian",
+    texto: "Asegura tu servidor Linux bloqueando conexiones entrantes no autorizadas con UFW, deshabilitando el login directo como root en /etc/ssh/sshd_config e instalando Fail2Ban:",
+    codigo: "sudo ufw default deny incoming\nsudo ufw allow 22/tcp\nsudo ufw enable\nsudo apt install fail2ban -y"
+  },
+  t3: {
+    tag: "Tutorial • Redes",
+    titulo: "Segmentación con VLANs y Trunk 802.1Q",
+    texto: "Separa el tráfico de servidores (VLAN 10), administración IPMI (VLAN 20) y usuarios (VLAN 30) configurando puertos Access para equipos finales y Trunk hacia el router o firewall:",
+    codigo: "interface GigabitEthernet0/1\n switchport mode access\n switchport access vlan 10\n!\ninterface GigabitEthernet0/24\n switchport mode trunk\n switchport trunk allowed vlan 10,20,30"
+  }
+};
+
+let catActual = 'all';
+
+function filtrar(cat, boton) {
+  catActual = cat;
+  document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+  boton.classList.add('active');
+  aplicarFiltros();
+}
+
+document.getElementById('buscador').addEventListener('input', aplicarFiltros);
+
+function aplicarFiltros() {
+  const texto = document.getElementById('buscador').value.toLowerCase();
+  let visibles = 0;
+  document.querySelectorAll('.card').forEach(c => {
+    const coincideCat = catActual === 'all' || c.dataset.cat.includes(catActual);
+    const coincideTxt = c.innerText.toLowerCase().includes(texto);
+    if (coincideCat && coincideTxt) {
+      c.style.display = 'flex';
+      visibles++;
+    } else {
+      c.style.display = 'none';
+    }
+  });
+  document.getElementById('vacio').style.display = visibles === 0 ? 'block' : 'none';
+}
+
+function abrir(id) {
+  const item = datos[id];
+  const contenedor = document.getElementById('contenidoModal');
+  contenedor.innerHTML = '';
+
+  const etiqueta = document.createElement('div');
+  etiqueta.className = 'tag';
+  etiqueta.textContent = item.tag;
+
+  const titulo = document.createElement('h2');
+  titulo.textContent = item.titulo;
+
+  const parrafo = document.createElement('p');
+  parrafo.textContent = item.texto;
+
+  const bloqueCodigo = document.createElement('pre');
+  bloqueCodigo.textContent = item.codigo;
+
+  contenedor.appendChild(etiqueta);
+  contenedor.appendChild(titulo);
+  contenedor.appendChild(parrafo);
+  contenedor.appendChild(bloqueCodigo);
+
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function cerrar() {
+  document.getElementById('modal').style.display = 'none';
+}
+</script>
+</body>
+</html>
