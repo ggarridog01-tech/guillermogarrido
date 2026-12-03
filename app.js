@@ -1,98 +1,40 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ServerPulse | Servidores, Linux, Contenedores, Windows y Redes</title>
-<style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: system-ui, sans-serif; background: #090d16; color: #f1f5f9; line-height: 1.6; }
-header { background: #090d16; border-bottom: 1px solid #1e293b; padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
-.logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
-.logo span { color: #38bdf8; }
-nav a { color: #94a3b8; text-decoration: none; margin-left: 18px; font-size: 0.92rem; font-weight: 500; }
-nav a:hover { color: #38bdf8; }
-.hero { max-width: 1150px; margin: 0 auto; padding: 32px 5% 24px; border-bottom: 1px solid #1e293b; }
-.hero h1 { font-size: 2rem; margin-bottom: 8px; }
-.hero p { color: #94a3b8; margin-bottom: 18px; }
-.controls { display: flex; flex-wrap: wrap; gap: 10px; }
-.controls input { flex: 1; min-width: 240px; padding: 10px 14px; border-radius: 8px; border: 1px solid #334155; background: #111827; color: #fff; }
-.btns { display: flex; flex-wrap: wrap; gap: 6px; }
-.btn { background: #111827; border: 1px solid #1e293b; color: #94a3b8; padding: 8px 13px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
-.btn.active, .btn:hover { background: #38bdf8; color: #090d16; border-color: #38bdf8; }
-main { max-width: 1150px; margin: 0 auto; padding: 20px 5%; }
-h2 { font-size: 1.35rem; margin: 28px 0 14px; border-left: 4px solid #38bdf8; padding-left: 12px; scroll-margin-top: 80px; }
-h2.cnt { border-color: #10b981; }
-h2.tut { border-color: #a855f7; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-.card { background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 18px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
-.card:hover { transform: translateY(-3px); border-color: #38bdf8; background: #162033; }
-.card.cnt-card:hover { border-color: #10b981; }
-.card.tut-card:hover { border-color: #a855f7; }
-.card-top { display: flex; justify-content: space-between; margin-bottom: 6px; }
-.tag { font-size: 0.72rem; text-transform: uppercase; color: #38bdf8; font-weight: 700; }
-.cnt-card .tag { color: #10b981; }
-.tut-card .tag { color: #a855f7; }
-.sev { font-size: 0.7rem; padding: 2px 7px; border-radius: 4px; font-weight: 700; background: #1e293b; color: #cbd5e1; }
-.sev-crit { background: rgba(239,68,68,0.2); color: #f87171; }
-.card h3 { font-size: 1.08rem; margin-bottom: 8px; }
-.card p { color: #94a3b8; font-size: 0.88rem; margin-bottom: 12px; }
-.card-foot { border-top: 1px solid #1e293b; padding-top: 8px; display: flex; justify-content: space-between; font-size: 0.8rem; color: #64748b; }
-.card-foot span:last-child { color: #38bdf8; font-weight: 600; }
-.cnt-card .card-foot span:last-child { color: #10b981; }
-.tut-card .card-foot span:last-child { color: #a855f7; }
-.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 100; justify-content: center; align-items: center; padding: 16px; }
-.modal-box { background: #0f172a; border: 1px solid #334155; border-radius: 14px; max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 26px; position: relative; }
-.close { position: absolute; top: 14px; right: 16px; background: #1e293b; border: none; color: #fff; font-size: 1.3rem; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; }
-.modal-box h2 { border: none; padding: 0; margin: 6px 0; font-size: 1.4rem; }
-.meta { font-size: 0.82rem; color: #64748b; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #1e293b; }
-.modal-box h4 { color: #38bdf8; font-size: 0.9rem; margin: 12px 0 5px; text-transform: uppercase; }
-.modal-box p, .modal-box li { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 6px; }
-.modal-box ul { margin-left: 18px; margin-bottom: 10px; }
-.code-wrap { position: relative; margin-top: 8px; }
-pre { background: #050811; border: 1px solid #1e293b; padding: 12px; border-radius: 8px; color: #38bdf8; overflow-x: auto; font-size: 0.84rem; font-family: Consolas, monospace; }
-.copy-btn { position: absolute; top: 6px; right: 6px; background: #1e293b; color: #fff; border: 1px solid #334155; padding: 3px 9px; border-radius: 6px; font-size: 0.76rem; cursor: pointer; }
-footer { text-align: center; padding: 24px 5%; border-top: 1px solid #1e293b; color: #94a3b8; margin-top: 36px; font-size: 0.88rem; }
-footer a { color: #38bdf8; text-decoration: none; }
-</style>
-</head>
-<body>
-<header>
-  <a href="#" class="logo">Server<span>Pulse</span></a>
-  <nav><a href="#noticias">Actualidad</a><a href="#contenedores">Contenedores</a><a href="#tutoriales">Runbooks</a></nav>
-</header>
-<section class="hero">
-  <h1>Actualidad Técnica de Servidores, Kernel, Contenedores y Redes</h1>
-  <p>Análisis de arquitectura empresarial, vulnerabilidades CVE, Kubernetes y guías por Guillermo Garrido.</p>
-  <div class="controls">
-    <input type="text" id="buscador" placeholder="Buscar CVE, kernel, PCIe 6, Docker, Cilium, Windows, VLAN...">
-    <div class="btns">
-      <button class="btn active" onclick="filtrar('all', this)">Todos (12)</button>
-      <button class="btn" onclick="filtrar('noticias', this)">Actualidad</button>
-      <button class="btn" onclick="filtrar('contenedores', this)">Contenedores</button>
-      <button class="btn" onclick="filtrar('linux', this)">Linux</button>
-      <button class="btn" onclick="filtrar('windows', this)">Windows</button>
-      <button class="btn" onclick="filtrar('redes', this)">Redes</button>
-    </div>
-  </div>
-</section>
-<main>
-  <p id="vacio" style="display:none; text-align:center; padding:24px; background:#111827; border-radius:12px;">No hay resultados.</p>
-  <h2 id="noticias">Actualidad Técnica & Arquitectura</h2>
-  <div class="grid">
-    <div class="card" data-cat="noticias linux" onclick="abrir('a1')"><div><div class="card-top"><span class="tag">Seguridad Linux</span><span class="sev sev-crit">CVSS 9.8</span></div><h3>CVE-2026-98432: Use-After-Free en pila TCP/MPTCP</h3><p>Fallo en handshake IPv4 TCP afecta RHEL y Ubuntu con ejecución remota como root.</p></div><div class="card-foot"><span>Kernel</span><span>Ver análisis →</span></div></div>
-    <div class="card" data-cat="noticias redes" onclick="abrir('a2')"><div><div class="card-top"><span class="tag">Storage & Hardware</span><span class="sev">PCIe Gen6</span></div><h3>SSDs E1.S PCIe 6.0 exigen refrigeración líquida</h3><p>El consumo de 25W por unidad NVMe en chasis 1U obliga a usar placas frías.</p></div><div class="card-foot"><span>Data Center</span><span>Ver specs →</span></div></div>
-    <div class="card" data-cat="noticias windows" onclick="abrir('a3')"><div><div class="card-top"><span class="tag">Windows Server</span><span class="sev">Ciclo Vida</span></div><h3>Fin soporte Windows Server 2022 y salto a 2025</h3><p>Migración de roles FSMO, páginas AD de 32 KB y Hotpatching sin reinicio.</p></div><div class="card-foot"><span>Microsoft</span><span>Ver detalles →</span></div></div>
-    <div class="card" data-cat="noticias redes" onclick="abrir('a4')"><div><div class="card-top"><span class="tag">Redes Troncal</span><span class="sev">800GbE</span></div><h3>Ultra Ethernet (UEC 1.1) y NICs 800G en Leaf-Spine</h3><p>Transporte UET con packet spraying elimina bloqueos Head-of-Line de RoCEv2.</p></div><div class="card-foot"><span>Switching</span><span>Ver arquitectura →</span></div></div>
-    <div class="card" data-cat="noticias linux" onclick="abrir('a5')"><div><div class="card-top"><span class="tag">Virtualización</span><span class="sev">Linux HCI</span></div><h3>Clústeres KVM/Proxmox con Ceph NVMe distribuido</h3><p>Arquitectura hiperconvergente open source sobre redes dedicadas de 100GbE.</p></div><div class="card-foot"><span>Hypervisor</span><span>Ver arquitectura →</span></div></div>
-    <div class="card" data-cat="noticias windows" onclick="abrir('a6')"><div><div class="card-top"><span class="tag">Protocolos</span><span class="sev">Seguridad</span></div><h3>SMB sobre QUIC (UDP 443) reemplaza túneles VPN</h3><p>Cifrado nativo TLS 1.3 sobre QUIC sin exponer el puerto TCP 445.</p></div><div class="card-foot"><span>Windows Server</span><span>Ver detalles →</span></div></div>
-  </div>
-  <h2 id="contenedores" class="cnt">Contenedores & Kubernetes</h2>
-  <div class="grid">
-    <div class="card cnt-card" data-cat="contenedores linux" onclick="abrir('c1')"><div><div class="card-top"><span class="tag">Docker • Seguridad</span><span class="sev">Rootless</span></div><h3>Docker Rootless, User Namespaces y Seccomp</h3><p>Ejecución del demonio Docker sin privilegios root contra escape de contenedor.</p></div><div class="card-foot"><span>Runtime</span><span>Ver guía →</span></div></div>
-    <div class="card cnt-card" data-cat="contenedores redes" onclick="abrir('c2')"><div><div class="card-top"><span class="tag">Kubernetes • CNI</span><span class="sev">eBPF</span></div><h3>Cilium con plano eBPF frente a kube-proxy</h3><p>Enrutamiento O(1) en kernel Linux y observabilidad L3/L7 con Hubble.</p></div><div class="card-foot"><span>K8s Network</span><span>Ver arquitectura →</span></div></div>
-    <div class="card cnt-card" data-cat="contenedores" onclick="abrir('c3')"><div><div class="card-top"><span class="tag">Kubernetes • Hardening</span><span class="sev">Zero Trust</span></div><h3>Pod Security Restricted y NetworkPolicies Deny-All</h3><p>Bloqueo de contenedores privilegiados y microsegmentación entre namespaces.</p></div><div class="card-foot"><span>K8s Security</span><span>Ver comandos →</span></div></div>
-  </div>
-  <h2 id="tutoriales" class="tut">Runbooks & Guías de Implementación</h2>
-  <div class="grid">
+const categorias = [
+  { id: "all", nombre: "Todos (12)" },
+  { id: "noticias", nombre: "Actualidad" },
+  { id: "contenedores", nombre: "Contenedores" },
+  { id: "linux", nombre: "Linux" },
+  { id: "windows", nombre: "Windows" },
+  { id: "redes", nombre: "Redes" }
+];
+
+const articulos = [
+  { id: "a1", sec: "noticias", cat: "noticias linux", tag: "Seguridad Linux", sev: "CVSS 9.8", crit: true, titulo: "CVE-2026-98432: Use-After-Free en pila TCP/MPTCP", desc: "Fallo en handshake IPv4 TCP afecta RHEL y Ubuntu con ejecución remota como root.", pie: "Kernel", meta: "CVSS: 9.8 | Subsistema: net/ipv4/tcp_ipv4.c & net/mptcp/", resumen: "Condición de carrera durante el handshake IPv4 TCP con Multipath TCP (MPTCP) activo. Permite a un atacante remoto evadir KASLR y ejecutar código arbitrario como root.", puntos: ["Binarios Go 1.24+ habilitan sockets MPTCP por defecto.", "Contenedores con hostNetwork pueden pivotar al kernel anfitrión.", "Bloquear creación de sockets MPTCP vía sysctl como mitigación inmediata."], codigo: "uname -r && lsmod | grep mptcp\nss -tlpn -f mptcp\nsudo sysctl -w net.mptcp.enabled=0" },
+  { id: "a2", sec: "noticias", cat: "noticias redes", tag: "Storage & Hardware", sev: "PCIe Gen6", titulo: "SSDs E1.S PCIe 6.0 (64 GT/s) exigen refrigeración líquida", desc: "El consumo de 25W por unidad NVMe en chasis 1U obliga a usar placas frías.", pie: "Data Center", meta: "Bus: PCIe 6.0 x4 (PAM4) | Factor: EDSFF E1.S | TDP: 25W", resumen: "La señalización PAM4 en PCIe 6.0 alcanza 64 GT/s por línea, elevando el consumo térmico NVMe a 25W por unidad y exigiendo colectores cold plates en chasis 1U.", puntos: ["Operación por debajo de 45°C bajo carga sostenida 4K QD128.", "Reducción de velocidad de ventiladores PWM en ~35%.", "Monitorear temperatura compuesta vía SMART."], codigo: "sudo nvme list -v\nsudo nvme smart-log /dev/nvme0n1 | grep -i temperature" },
+  { id: "a3", sec: "noticias", cat: "noticias windows", tag: "Windows Server", sev: "Ciclo Vida", titulo: "Fin de soporte Windows Server 2022 y salto a 2025", desc: "Migración de roles FSMO, páginas AD de 32 KB y Hotpatching sin reinicio.", pie: "Microsoft", meta: "Destino: Windows Server 2025 (Build 26100+)", resumen: "Windows Server 2025 introduce bases de datos Active Directory (NTDS.dit) con páginas de 32 KB, cuentas dMSA y Hotpatching en memoria sin reinicio.", puntos: ["Hotpatching reduce reinicios obligatorios a 4 veces al año.", "En Controladores de Dominio desplegar nodos 2025 limpios y transferir roles FSMO.", "Pila NVMe nativa mejora hasta 70% las IOPS respecto a Server 2022."], codigo: "Get-ComputerInfo | Select-Object WindowsProductName, OsBuildNumber\nnetdom query fsmo\nrepadmin /replsummary" },
+  { id: "a4", sec: "noticias", cat: "noticias redes", tag: "Redes Troncal", sev: "800GbE", titulo: "Ultra Ethernet (UEC 1.1) y NICs 800G en Leaf-Spine", desc: "Transporte UET con packet spraying elimina bloqueos Head-of-Line de RoCEv2.", pie: "Switching", meta: "Estándar: UEC 1.1 | Óptica: OSFP 800G | Transporte: UET", resumen: "UET permite packet spraying sobre enlaces ECMP y entrega desordenada en memoria, eliminando bloqueos Head-of-Line de RoCEv2 y tormentas PFC.", puntos: ["Control de congestión telemétrico en microsegundos.", "Cifrado a velocidad de línea (800 Gbps) mediante PSP en SmartNIC."], codigo: "ethtool eth0 | grep -E 'Speed|Duplex|Link detected'\nrdma link show" },
+  { id: "a5", sec: "noticias", cat: "noticias linux", tag: "Virtualización", sev: "Linux HCI", titulo: "Clústeres KVM/Proxmox con Ceph NVMe distribuido", desc: "Arquitectura hiperconvergente open source sobre redes dedicadas de 100GbE.", pie: "Hypervisor", meta: "Stack: KVM / QEMU / Ceph | Red: Dual 100GbE", resumen: "KVM combinado con Ceph permite clústeres hiperconvergentes sin puntos únicos de fallo aislando físicamente la red de replicación OSD.", puntos: ["Configurar Jumbo Frames (MTU 9000) de extremo a extremo en red Ceph.", "Usar controladoras en modo HBA/IT y discos NVMe con protección PLP."], codigo: "ceph -s\nceph osd perf\nping -M do -s 8972 -c 4 10.10.20.12" },
+  { id: "a6", sec: "noticias", cat: "noticias windows", tag: "Protocolos", sev: "Seguridad", titulo: "SMB sobre QUIC (UDP 443) reemplaza túneles VPN", desc: "Cifrado nativo TLS 1.3 sobre QUIC sin exponer el puerto TCP 445.", pie: "Windows Server", meta: "Protocolo: SMB 3.1.1 sobre QUIC | Cifrado: TLS 1.3", resumen: "Encapsula tráfico SMB dentro de túneles cifrados TLS 1.3 sobre UDP 443, permitiendo acceso remoto seguro sin abrir el puerto TCP 445.", puntos: ["Protege cabeceras contra inspección profunda de paquetes (DPI).", "Control de acceso basado en certificados de cliente."], codigo: "New-SmbServerCertificateMapping -Name 'empresa.com' -Thumbprint 'A1B2C3...' -StoreName My\nSet-SmbServerConfiguration -EnableSMBQUIC $true" },
+  { id: "c1", sec: "contenedores", cat: "contenedores linux", tag: "Docker • Seguridad", sev: "Rootless", titulo: "Docker Rootless, User Namespaces y Seccomp", desc: "Ejecución del demonio Docker sin privilegios root contra escape de contenedor.", pie: "Runtime", meta: "Runtime: Docker / containerd | Kernel: User Namespaces", resumen: "Ejecuta dockerd y contenedores dentro de un espacio de nombres sin privilegios, mapeando el UID 0 interno a un usuario sin privilegios en el host.", puntos: ["Montar sistema de archivos raíz en solo lectura (--read-only) y --cap-drop=ALL.", "Limitar PIDs (--pids-limit) para prevenir fork bombs hacia el nodo."], codigo: "dockerd-rootless-setuptool.sh install\ndocker run -d --read-only --cap-drop=ALL --security-opt=no-new-privileges:true --pids-limit=100 nginx:alpine" },
+  { id: "c2", sec: "contenedores", cat: "contenedores redes", tag: "Kubernetes • CNI", sev: "eBPF", titulo: "Cilium con plano eBPF frente a kube-proxy", desc: "Enrutamiento O(1) en kernel Linux y observabilidad L3/L7 con Hubble.", pie: "K8s Network", meta: "CNI: Cilium 1.16+ | Tecnología: Linux eBPF / Hubble", resumen: "Cilium reemplaza iptables programando mapas hash directamente en el kernel Linux mediante eBPF, logrando enrutamiento O(1) en clústeres masivos.", puntos: ["Reduce consumo de CPU en nodos worker bajo alto tráfico.", "Visibilidad de flujos L3/L4/L7 en tiempo real con Hubble sin sidecars."], codigo: "cilium install --set kubeProxyReplacement=true --set hubble.relay.enabled=true\ncilium status --wait" },
+  { id: "c3", sec: "contenedores", cat: "contenedores", tag: "Kubernetes • Hardening", sev: "Zero Trust", titulo: "Pod Security Restricted y NetworkPolicies Deny-All", desc: "Bloqueo de contenedores privilegiados y microsegmentación entre namespaces.", pie: "K8s Security", meta: "Estándar: Pod Security Restricted | Zero Trust L3/L4", resumen: "Impide contenedores privilegiados y bloquea el movimiento lateral entre namespaces mediante políticas Default Deny-All.", puntos: ["Etiquetar namespaces con pod-security.kubernetes.io/enforce=restricted.", "Bloquear tráfico Ingress y Egress por defecto en cada namespace."], codigo: "kubectl label ns produccion pod-security.kubernetes.io/enforce=restricted\nkubectl get networkpolicies -A" },
+  { id: "t1", sec: "tutoriales", cat: "windows", tag: "Runbook • Windows Server", sev: "PowerShell", titulo: "Despliegue automatizado de Active Directory y DNS", desc: "Instalación de roles AD DS y promoción de bosque corporativo desde consola.", pie: "Active Directory", meta: "Nivel: Intermedio | Requisitos: IPv4 estática", resumen: "Instalación de roles AD DS y DNS mediante PowerShell para promover un Controlador de Dominio y validar registros SRV tras el reinicio.", puntos: ["Configurar IP estática y DNS apuntando a 127.0.0.1 antes de promover.", "Validar servicios adws, kdc, netlogon y dns."], codigo: "Install-WindowsFeature -Name AD-Domain-Services, DNS -IncludeManagementTools\nInstall-ADDSForest -DomainName 'corp.empresa.local' -InstallDns:$true -Force:$true\nGet-Service adws, kdc, netlogon, dns" },
+  { id: "t2", sec: "tutoriales", cat: "linux", tag: "Runbook • Linux Server", sev: "Sysctl & SSH", titulo: "Hardening Kernel (sysctl), SSH Ed25519 y UFW", desc: "Protección SYN flood, llaves SSH modernas y bloqueo activo con Fail2Ban.", pie: "Hardening", meta: "Sistemas: Ubuntu 24.04 LTS / Debian 12 / RHEL 9", resumen: "Blinda parámetros TCP/IP contra SYN flood y spoofing, restringe SSH a llaves Ed25519 y activa Firewall UFW + Fail2Ban.", puntos: ["Activar tcp_syncookies y rp_filter en sysctl.", "Deshabilitar PermitRootLogin y PasswordAuthentication en sshd_config."], codigo: "sudo sysctl -w net.ipv4.tcp_syncookies=1 net.ipv4.conf.all.rp_filter=1\nsudo ufw default deny incoming && sudo ufw allow 22/tcp && sudo ufw --force enable\nsudo apt update && sudo apt install fail2ban -y" },
+  { id: "t3", sec: "tutoriales", cat: "redes", tag: "Runbook • Networking", sev: "802.1Q / LACP", titulo: "Segmentación por VLANs (802.1Q) y agregación LACP", desc: "Port-Channel redundante aislante para producción, storage e IPMI.", pie: "Switching", meta: "Estándares: IEEE 802.1Q, IEEE 802.3ad (LACP)", resumen: "Conectividad redundante hacia servidores físicos mediante Port-Channel LACP transportando VLANs etiquetadas para producción, storage e IPMI.", puntos: ["VLAN 10 (Producción), VLAN 20 (Storage), VLAN 99 (IPMI).", "Activar spanning-tree portfast trunk en puertos hacia servidores."], codigo: "interface range GigabitEthernet1/0/1 - 2\n switchport mode trunk\n switchport trunk allowed vlan 10,20,99\n channel-group 1 mode active\n spanning-tree portfast trunk" }
+];
+
+let catActual = "all";
+
+const filtrosBox = document.getElementById("filtros");
+categorias.forEach((c, idx) => {
+  const btn = document.createElement("button");
+  btn.className = "btn" + (idx === 0 ? " active" : "");
+  btn.textContent = c.nombre;
+  btn.onclick = () => {
+    catActual = c.id;
+    document.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    render();
+  };
+  filtrosBox.appendChild(btn);
+});
+
