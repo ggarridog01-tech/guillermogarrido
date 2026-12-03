@@ -3,271 +3,143 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ServerPulse | Actualidad de Servidores</title>
+<title>ServerPulse | Ingeniería de Servidores, Linux, Windows Server y Redes</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, -apple-system, sans-serif; background: #0b0f19; color: #f1f5f9; line-height: 1.6; }
-header { background: #0b0f19; border-bottom: 1px solid #1e293b; padding: 16px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
-.logo { font-size: 1.4rem; font-weight: bold; color: #fff; text-decoration: none; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #090d16; color: #f1f5f9; line-height: 1.6; }
+
+header { background: rgba(9, 13, 22, 0.95); border-bottom: 1px solid #1e293b; padding: 16px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+.logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; }
 .logo span { color: #38bdf8; }
-nav a { color: #94a3b8; text-decoration: none; margin-left: 20px; font-weight: 500; }
+.dot { width: 10px; height: 10px; background: #10b981; border-radius: 50%; box-shadow: 0 0 8px #10b981; }
+nav a { color: #94a3b8; text-decoration: none; margin-left: 22px; font-size: 0.95rem; font-weight: 500; transition: 0.2s; }
 nav a:hover { color: #38bdf8; }
-.hero { max-width: 1100px; margin: 0 auto; padding: 40px 5% 30px; border-bottom: 1px solid #1e293b; }
-.hero h1 { font-size: 2.2rem; margin-bottom: 10px; }
-.hero p { color: #94a3b8; margin-bottom: 24px; }
-.controls { display: flex; flex-wrap: wrap; gap: 12px; }
-.controls input { flex: 1; min-width: 240px; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #131b2e; color: #fff; font-size: 1rem; }
+
+.hero { max-width: 1180px; margin: 0 auto; padding: 45px 5% 35px; border-bottom: 1px solid #1e293b; }
+.hero-badge { display: inline-block; background: rgba(56, 189, 248, 0.12); color: #38bdf8; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 12px; }
+.hero h1 { font-size: 2.3rem; margin-bottom: 12px; line-height: 1.2; }
+.hero p { color: #94a3b8; max-width: 720px; font-size: 1.05rem; margin-bottom: 26px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.controls input { flex: 1; min-width: 260px; padding: 12px 16px; border-radius: 8px; border: 1px solid #334155; background: #111827; color: #fff; font-size: 0.95rem; outline: none; }
+.controls input:focus { border-color: #38bdf8; }
 .btns { display: flex; flex-wrap: wrap; gap: 8px; }
-.btn { background: #131b2e; border: 1px solid #1e293b; color: #94a3b8; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; }
-.btn.active, .btn:hover { background: #38bdf8; color: #0b0f19; border-color: #38bdf8; }
-main { max-width: 1100px; margin: 0 auto; padding: 30px 5%; }
-h2 { font-size: 1.5rem; margin: 30px 0 20px; border-left: 4px solid #38bdf8; padding-left: 12px; }
+.btn { background: #111827; border: 1px solid #1e293b; color: #94a3b8; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: 0.2s; }
+.btn.active, .btn:hover { background: #38bdf8; color: #090d16; border-color: #38bdf8; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 30px 5%; }
+.sec-head { display: flex; justify-content: space-between; align-items: center; margin: 35px 0 20px; }
+h2 { font-size: 1.45rem; border-left: 4px solid #38bdf8; padding-left: 12px; scroll-margin-top: 85px; }
 h2.tut { border-color: #a855f7; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-.card { background: #131b2e; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
-.card:hover { transform: translateY(-4px); border-color: #38bdf8; background: #1a253f; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
+.card { background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 22px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+.card:hover { transform: translateY(-4px); border-color: #38bdf8; background: #162033; }
 .card.tut-card:hover { border-color: #a855f7; }
-.tag { font-size: 0.75rem; text-transform: uppercase; color: #38bdf8; font-weight: bold; margin-bottom: 8px; }
+
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.tag { font-size: 0.72rem; text-transform: uppercase; color: #38bdf8; font-weight: 700; letter-spacing: 0.8px; }
 .tut-card .tag { color: #a855f7; }
-.card h3 { font-size: 1.15rem; margin-bottom: 10px; }
-.card p { color: #94a3b8; font-size: 0.95rem; margin-bottom: 16px; }
-.card-foot { border-top: 1px solid #1e293b; padding-top: 12px; display: flex; justify-content: space-between; font-size: 0.85rem; color: #64748b; }
-.card-foot span:last-child { color: #38bdf8; font-weight: bold; }
+.severity { font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; font-weight: 700; background: #1e293b; color: #cbd5e1; }
+.sev-crit { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+.sev-new { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+
+.card h3 { font-size: 1.15rem; margin-bottom: 10px; color: #f8fafc; line-height: 1.35; }
+.card p { color: #94a3b8; font-size: 0.92rem; margin-bottom: 18px; }
+.card-foot { border-top: 1px solid #1e293b; padding-top: 12px; display: flex; justify-content: space-between; font-size: 0.82rem; color: #64748b; }
+.card-foot span:last-child { color: #38bdf8; font-weight: 600; }
 .tut-card .card-foot span:last-child { color: #a855f7; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; background: #131b2e; padding: 24px; border-radius: 12px; border: 1px solid #1e293b; margin-top: 20px; }
-.stats h4 { color: #38bdf8; font-size: 1.8rem; }
-.stats p { color: #94a3b8; font-size: 0.9rem; }
-.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; justify-content: center; align-items: center; padding: 20px; }
-.modal-box { background: #0f172a; border: 1px solid #334155; border-radius: 12px; max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 28px; position: relative; }
-.close { position: absolute; top: 16px; right: 20px; background: #1e293b; border: none; color: #fff; font-size: 1.3rem; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; }
-.modal-box h2 { border: none; padding: 0; margin: 8px 0 16px; }
-.modal-box p, .modal-box li { color: #cbd5e1; margin-bottom: 12px; }
-.modal-box ul { margin-left: 20px; margin-bottom: 16px; }
-pre { background: #060911; border: 1px solid #1e293b; padding: 12px; border-radius: 8px; color: #38bdf8; overflow-x: auto; margin: 12px 0; font-size: 0.9rem; }
-footer { text-align: center; padding: 30px 5%; border-top: 1px solid #1e293b; color: #94a3b8; margin-top: 40px; font-size: 0.9rem; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; background: #111827; padding: 24px; border-radius: 12px; border: 1px solid #1e293b; margin-top: 15px; }
+.stats h4 { color: #38bdf8; font-size: 1.7rem; margin-bottom: 4px; }
+.stats p { color: #94a3b8; font-size: 0.88rem; }
+
+.modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); z-index: 100; justify-content: center; align-items: center; padding: 20px; }
+.modal-box { background: #0f172a; border: 1px solid #334155; border-radius: 14px; max-width: 760px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 30px; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.7); }
+.close { position: absolute; top: 18px; right: 20px; background: #1e293b; border: none; color: #fff; font-size: 1.3rem; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; }
+.close:hover { background: #334155; }
+.modal-box h2 { border: none; padding: 0; margin: 10px 0 8px; font-size: 1.55rem; color: #fff; }
+.meta-line { font-size: 0.85rem; color: #64748b; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #1e293b; }
+.modal-box h4 { color: #38bdf8; font-size: 1rem; margin: 18px 0 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.modal-box p { color: #cbd5e1; margin-bottom: 12px; font-size: 0.96rem; }
+.modal-box ul { margin-left: 20px; margin-bottom: 16px; color: #cbd5e1; }
+.modal-box li { margin-bottom: 6px; font-size: 0.95rem; }
+
+.code-wrap { position: relative; margin-top: 12px; }
+pre { background: #050811; border: 1px solid #1e293b; padding: 14px; border-radius: 8px; color: #38bdf8; overflow-x: auto; font-size: 0.88rem; font-family: Consolas, monospace; line-height: 1.5; }
+.copy-btn { position: absolute; top: 8px; right: 8px; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; }
+.copy-btn:hover { background: #38bdf8; color: #090d16; }
+
+footer { text-align: center; padding: 30px 5%; border-top: 1px solid #1e293b; color: #94a3b8; margin-top: 50px; font-size: 0.9rem; }
 footer a { color: #38bdf8; text-decoration: none; }
+@media (max-width: 600px) { .hero h1 { font-size: 1.75rem; } nav { display: none; } }
 </style>
 </head>
 <body>
 
 <header>
-  <a href="#" class="logo">Server<span>Pulse</span></a>
+  <a href="#" class="logo"><span class="dot"></span>Server<span>Pulse</span></a>
   <nav>
     <a href="#noticias">Actualidad</a>
-    <a href="#tutoriales">Tutoriales</a>
-    <a href="#metricas">Métricas</a>
+    <a href="#tutoriales">Runbooks & Guías</a>
+    <a href="#metricas">Estándares</a>
   </nav>
 </header>
 
 <section class="hero">
-  <h1>Actualidad de Servidores y Guías Técnicas</h1>
-  <p>Noticias sobre centros de datos, virtualización y tutoriales prácticos de Windows Server, Linux y Redes por Guillermo Garrido.</p>
+  <span class="hero-badge">BOLETÍN TÉCNICO DE INFRAESTRUCTURA • 2026</span>
+  <h1>Actualidad de Servidores, Kernel, Almacenamiento y Redes</h1>
+  <p>Análisis de arquitectura empresarial, vulnerabilidades críticas (CVE), virtualización y guías de administración por Guillermo Garrido.</p>
   <div class="controls">
-    <input type="text" id="buscador" placeholder="Buscar noticias o tutoriales (ej. Linux, Windows, Proxmox, VLAN)...">
+    <input type="text" id="buscador" placeholder="Filtrar por CVE, kernel, PCIe 6, Windows Server, VLAN, Proxmox...">
     <div class="btns">
-      <button class="btn active" onclick="filtrar('all', this)">Todos</button>
-      <button class="btn" onclick="filtrar('noticias', this)">Actualidad</button>
+      <button class="btn active" onclick="filtrar('all', this)">Todos (9)</button>
+      <button class="btn" onclick="filtrar('noticias', this)">Actualidad (6)</button>
       <button class="btn" onclick="filtrar('linux', this)">Linux</button>
       <button class="btn" onclick="filtrar('windows', this)">Windows Server</button>
-      <button class="btn" onclick="filtrar('redes', this)">Redes</button>
+      <button class="btn" onclick="filtrar('redes', this)">Redes & Storage</button>
     </div>
   </div>
 </section>
 
 <main>
-  <p id="vacio" style="display:none; text-align:center; padding:30px; background:#131b2e; border-radius:12px;">No se encontraron resultados para tu búsqueda.</p>
+  <p id="vacio" style="display:none; text-align:center; padding:30px; background:#111827; border-radius:12px; border:1px solid #1e293b;">No se encontraron artículos que coincidan con el filtro aplicado.</p>
 
-  <h2 id="noticias">Últimas Novedades en Servidores</h2>
-  <div class="grid">
-    <div class="card" data-cat="noticias" onclick="abrir('a1')">
-      <div>
-        <div class="tag">Hardware & IA</div>
-        <h3>Refrigeración líquida directa en racks de alta densidad</h3>
-        <p>El aumento térmico de los procesadores modernos impulsa el reemplazo de la refrigeración por aire en centros de datos.</p>
+  <div id="secNoticias">
+    <div class="sec-head"><h2 id="noticias">Actualidad Técnica & Arquitectura</h2></div>
+    <div class="grid">
+
+      <div class="card" data-cat="noticias linux" onclick="abrir('a1')">
+        <div>
+          <div class="card-top"><span class="tag">Seguridad Linux • Kernel</span><span class="severity sev-crit">CVSS 9.8</span></div>
+          <h3>CVE-2026-98432: Fallo crítico Use-After-Free en la pila TCP/MPTCP</h3>
+          <p>Vulnerabilidad en el manejo de conexiones IPv4 TCP afecta distribuciones empresariales RHEL y Ubuntu con ejecución remota como root.</p>
+        </div>
+        <div class="card-foot"><span>Kernel Networking</span><span>Ver análisis y mitigación →</span></div>
       </div>
-      <div class="card-foot"><span>Infraestructura</span><span>Leer artículo →</span></div>
-    </div>
 
-    <div class="card" data-cat="noticias linux" onclick="abrir('a2')">
-      <div>
-        <div class="tag">Virtualización • Linux</div>
-        <h3>Migración hacia Proxmox VE y KVM tras cambios en licencias</h3>
-        <p>Administradores adoptan soluciones hiperconvergentes open source para mantener alta disponibilidad sin costos elevados.</p>
+      <div class="card" data-cat="noticias redes" onclick="abrir('a2')">
+        <div>
+          <div class="card-top"><span class="tag">Storage & Hardware</span><span class="severity sev-new">PCIe Gen6</span></div>
+          <h3>SSDs empresariales E1.S PCIe 6.0 exigen refrigeración líquida directa</h3>
+          <p>El consumo de 25W por unidad flash en arreglos de alta densidad obliga a extender placas frías (cold plates) hacia las bahías NVMe.</p>
+        </div>
+        <div class="card-foot"><span>Data Center Hardware</span><span>Ver especificaciones →</span></div>
       </div>
-      <div class="card-foot"><span>Virtualización</span><span>Leer artículo →</span></div>
-    </div>
 
-    <div class="card" data-cat="noticias windows" onclick="abrir('a3')">
-      <div>
-        <div class="tag">Windows Server</div>
-        <h3>Novedades de Windows Server 2025: Hotpatching y SMB sobre QUIC</h3>
-        <p>Permite aplicar parches de seguridad sin reiniciar el servidor y conectar carpetas cifradas sin VPN tradicional.</p>
+      <div class="card" data-cat="noticias windows" onclick="abrir('a3')">
+        <div>
+          <div class="card-top"><span class="tag">Windows Server</span><span class="severity">Ciclo de Vida</span></div>
+          <h3>Fin de soporte estándar de Windows Server 2022 y transición a 2025</h3>
+          <p>Evaluación técnica de rutas de actualización in-place, licenciamiento por núcleo y adopción de Hotpatching sin reinicio.</p>
+        </div>
+        <div class="card-foot"><span>Microsoft Enterprise</span><span>Ver comparativa →</span></div>
       </div>
-      <div class="card-foot"><span>Microsoft</span><span>Leer artículo →</span></div>
-    </div>
 
-    <div class="card" data-cat="noticias redes" onclick="abrir('a4')">
-      <div>
-        <div class="tag">Almacenamiento & Redes</div>
-        <h3>Adopción masiva de NVMe sobre TCP (NVMe-oF)</h3>
-        <p>Conecta arreglos flash de ultra velocidad usando infraestructura Ethernet estándar con latencia mínima.</p>
-      </div>
-      <div class="card-foot"><span>Storage</span><span>Leer artículo →</span></div>
-    </div>
-  </div>
-
-  <h2 id="tutoriales" class="tut">Tutoriales Prácticos (SysAdmin)</h2>
-  <div class="grid">
-    <div class="card tut-card" data-cat="windows" onclick="abrir('t1')">
-      <div>
-        <div class="tag">Tutorial • Windows Server</div>
-        <h3>Configurar Active Directory y DNS desde cero</h3>
-        <p>Guía paso a paso con PowerShell para promover un controlador de dominio y configurar DNS interno.</p>
-      </div>
-      <div class="card-foot"><span>Guía Práctica</span><span>Ver tutorial →</span></div>
-    </div>
-
-    <div class="card tut-card" data-cat="linux" onclick="abrir('t2')">
-      <div>
-        <div class="tag">Tutorial • Linux Server</div>
-        <h3>Hardening inicial en Ubuntu/Debian: SSH, UFW y Fail2Ban</h3>
-        <p>Asegura tu servidor Linux recién instalado bloqueando acceso root y ataques de fuerza bruta.</p>
-      </div>
-      <div class="card-foot"><span>Seguridad</span><span>Ver tutorial →</span></div>
-    </div>
-
-    <div class="card tut-card" data-cat="redes" onclick="abrir('t3')">
-      <div>
-        <div class="tag">Tutorial • Redes</div>
-        <h3>Segmentación de redes mediante VLANs y enlaces Trunk</h3>
-        <p>Aísla el tráfico de servidores, administración y usuarios en switches administrables 802.1Q.</p>
-      </div>
-      <div class="card-foot"><span>Networking</span><span>Ver tutorial →</span></div>
-    </div>
-  </div>
-
-  <h2 id="metricas">Métricas Clave del Sector</h2>
-  <div class="stats">
-    <div><h4>99.999%</h4><p>Disponibilidad Tier IV en infraestructuras críticas.</p></div>
-    <div><h4>&lt; 1.15 PUE</h4><p>Eficiencia energética objetivo en data centers modernos.</p></div>
-    <div><h4>400GbE</h4><p>Velocidad troncal en expansión dentro de racks.</p></div>
-    <div><h4>Linux</h4><p>Sistema operativo en más del 90% de cargas en la nube.</p></div>
-  </div>
-</main>
-
-<div class="modal" id="modal" onclick="if(event.target===this) cerrar()">
-  <div class="modal-box">
-    <button class="close" onclick="cerrar()">&times;</button>
-    <div id="contenidoModal"></div>
-  </div>
-</div>
-
-<footer>
-  © 2026 ServerPulse — Creado por <strong>Guillermo Garrido</strong> (<a href="https://github.com" target="_blank">@ggarridog01-tech</a>)
-</footer>
-
-<script>
-const datos = {
-  a1: {
-    tag: "Hardware & IA",
-    titulo: "Refrigeración líquida directa en racks de alta densidad",
-    texto: "Los procesadores modernos superan los 400W por socket, llevando el enfriamiento por aire a su límite. La refrigeración Direct-to-Chip lleva placas frías directamente sobre CPU y GPU retirando hasta el 80% del calor.",
-    codigo: "Ventajas: Reducción del PUE (< 1.15) y racks de más de 50 kW sin puntos calientes."
-  },
-  a2: {
-    tag: "Virtualización • Linux",
-    titulo: "Migración hacia Proxmox VE y KVM",
-    texto: "Basado en Debian Linux, Proxmox combina máquinas virtuales KVM y contenedores LXC bajo una interfaz web centralizada con soporte nativo para clústeres de Alta Disponibilidad (HA), ZFS y Ceph.",
-    codigo: "qm list   # Listar máquinas virtuales activas en nodo Proxmox"
-  },
-  a3: {
-    tag: "Windows Server",
-    titulo: "Novedades de Windows Server 2025",
-    texto: "Microsoft incorpora Hotpatching para aplicar parches de seguridad sin reiniciar el servidor, además de SMB sobre QUIC para conectar carpetas compartidas cifradas sobre TLS 1.3 (puerto UDP 443) sin VPN.",
-    codigo: "Get-ComputerInfo | Select-Object WindowsProductName, OsBuildNumber"
-  },
-  a4: {
-    tag: "Almacenamiento & Redes",
-    titulo: "Adopción masiva de NVMe sobre TCP (NVMe-oF)",
-    texto: "Permite transportar comandos NVMe directamente sobre redes Ethernet estándar (25GbE/100GbE) evitando los altos costos de switches Fibre Channel dedicados.",
-    codigo: "nvme discover -t tcp -a 10.10.10.50 -s 4420"
-  },
-  t1: {
-    tag: "Tutorial • Windows Server",
-    titulo: "Configurar Active Directory y DNS desde cero",
-    texto: "1. Configura una IP estática en el servidor y apunta el DNS preferido a 127.0.0.1. 2. Instala los roles y promueve el controlador de dominio ejecutando en PowerShell:",
-    codigo: "Install-WindowsFeature -Name AD-Domain-Services, DNS -IncludeManagementTools\nInstall-ADDSForest -DomainName 'empresa.local' -InstallDns:$true"
-  },
-  t2: {
-    tag: "Tutorial • Linux Server",
-    titulo: "Hardening inicial en Ubuntu/Debian",
-    texto: "Asegura tu servidor Linux bloqueando conexiones entrantes no autorizadas con UFW, deshabilitando el login directo como root en /etc/ssh/sshd_config e instalando Fail2Ban:",
-    codigo: "sudo ufw default deny incoming\nsudo ufw allow 22/tcp\nsudo ufw enable\nsudo apt install fail2ban -y"
-  },
-  t3: {
-    tag: "Tutorial • Redes",
-    titulo: "Segmentación con VLANs y Trunk 802.1Q",
-    texto: "Separa el tráfico de servidores (VLAN 10), administración IPMI (VLAN 20) y usuarios (VLAN 30) configurando puertos Access para equipos finales y Trunk hacia el router o firewall:",
-    codigo: "interface GigabitEthernet0/1\n switchport mode access\n switchport access vlan 10\n!\ninterface GigabitEthernet0/24\n switchport mode trunk\n switchport trunk allowed vlan 10,20,30"
-  }
-};
-
-let catActual = 'all';
-
-function filtrar(cat, boton) {
-  catActual = cat;
-  document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
-  boton.classList.add('active');
-  aplicarFiltros();
-}
-
-document.getElementById('buscador').addEventListener('input', aplicarFiltros);
-
-function aplicarFiltros() {
-  const texto = document.getElementById('buscador').value.toLowerCase();
-  let visibles = 0;
-  document.querySelectorAll('.card').forEach(c => {
-    const coincideCat = catActual === 'all' || c.dataset.cat.includes(catActual);
-    const coincideTxt = c.innerText.toLowerCase().includes(texto);
-    if (coincideCat && coincideTxt) {
-      c.style.display = 'flex';
-      visibles++;
-    } else {
-      c.style.display = 'none';
-    }
-  });
-  document.getElementById('vacio').style.display = visibles === 0 ? 'block' : 'none';
-}
-
-function abrir(id) {
-  const item = datos[id];
-  const contenedor = document.getElementById('contenidoModal');
-  contenedor.innerHTML = '';
-
-  const etiqueta = document.createElement('div');
-  etiqueta.className = 'tag';
-  etiqueta.textContent = item.tag;
-
-  const titulo = document.createElement('h2');
-  titulo.textContent = item.titulo;
-
-  const parrafo = document.createElement('p');
-  parrafo.textContent = item.texto;
-
-  const bloqueCodigo = document.createElement('pre');
-  bloqueCodigo.textContent = item.codigo;
-
-  contenedor.appendChild(etiqueta);
-  contenedor.appendChild(titulo);
-  contenedor.appendChild(parrafo);
-  contenedor.appendChild(bloqueCodigo);
-
-  document.getElementById('modal').style.display = 'flex';
-}
-
-function cerrar() {
-  document.getElementById('modal').style.display = 'none';
-}
-</script>
-</body>
-</html>
+      <div class="card" data-cat="noticias redes" onclick="abrir('a4')">
+        <div>
+          <div class="card-top"><span class="tag">Redes Troncal • IA</span><span class="severity sev-new">800GbE</span></div>
+          <h3>Ultra Ethernet (UEC 1.1) y NICs de 800G desplazan enlaces propietarios</h3>
+          <p>El transporte UET introduce packet spraying multipaso y control de congestión en el receptor para clústeres de alto rendimiento.</p>
+        </div>
