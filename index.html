@@ -54,75 +54,88 @@ footer a { color: #38bdf8; text-decoration: none; }
   ```html
 <script>
 const datos = {
-  a1: { tag: "Seguridad Linux • Kernel TCP Stack", titulo: "CVE-2026-98432: Fallo crítico Use-After-Free en pila TCP/MPTCP", meta: "Severidad: Crítica (CVSS 9.8) | Afecta: Kernels Linux desde rama 4.4 (RHEL, Ubuntu, CoreOS)", resumen: "Condición de carrera (Use-After-Free) en la inicialización de conexiones IPv4 TCP del kernel Linux. Permite a un atacante remoto evadir KASLR y ejecutar código como root, especialmente con sockets Multipath TCP (MPTCP) activos.", puntos: ["Auditar versiones de kernel en nodos expuestos.", "Verificar sockets MPTCP en escucha.", "Aplicar parches de kernel y reiniciar."], codigo: "uname -r\nss -tlpn | grep -i mptcp\nsudo sysctl -w net.mptcp.enabled=0" },
-  a2: { tag: "Storage & Hardware • Data Center", titulo: "SSDs empresariales E1.S PCIe 6.0 exigen refrigeración líquida", meta: "Interfaz: PCIe Gen6 x4 (64 GT/s) | Factor de forma: EDSFF E1.S | Consumo: ~25W", resumen: "Los SSDs PCIe 6.0 duplican el ancho de banda respecto a PCIe 5.0, pero alcanzan 25W por unidad. En chasis 1U con 24 bahías E1.S, el aire es insuficiente para evitar estrangulamiento térmico.", puntos: ["Chasis modernos integran cold plates dedicados a las bahías NVMe.", "Reducción de consumo de ventiladores en ~35%.", "Monitorear temperatura compuesta vía SMART."], codigo: "sudo nvme list\nsudo nvme smart-log /dev/nvme0n1 | grep -i temperature" },
-  a3: { tag: "Windows Server • Arquitectura", titulo: "Fin de soporte estándar de Windows Server 2022 y salto a 2025", meta: "Plataforma: Windows Server 2025 | Licenciamiento: Por núcleo físico + CALs", resumen: "Tras finalizar el soporte mainstream de Server 2022, Server 2025 ofrece Hotpatching sin reinicio, bases de datos AD con páginas de 32 KB y particionamiento GPU-P.", puntos: ["Hotpatching instala parches de seguridad sin reiniciar el servidor.", "En Controladores de Dominio se recomienda desplegar nodos nuevos y migrar roles FSMO."], codigo: "Get-ComputerInfo | Select-Object WindowsProductName, OsBuildNumber\nnetdom query fsmo" },
-  a4: { tag: "Redes Troncales • Ultra Ethernet", titulo: "Ultra Ethernet (UEC 1.1) y NICs 800G desplazan enlaces propietarios", meta: "Estándar: UEC v1.1 | Velocidad: 800GbE | Transporte: UET", resumen: "El transporte UET permite packet spraying multipaso sobre rutas ECMP y entrega desordenada en memoria, eliminando bloqueos Head-of-Line de RoCEv2 tradicional.", puntos: ["Evita tormentas de pausas PFC en switches Leaf-Spine.", "Control de congestión telemétrico en el receptor."], codigo: "ethtool eth0 | grep -E 'Speed|Duplex|Link detected'\nrdma link show" },
-  a5: { tag: "Virtualización • Linux HCI", titulo: "Clústeres KVM/Proxmox con almacenamiento distribuido Ceph NVMe", meta: "Stack: Debian / KVM / Ceph | Red: Dual 25GbE/100GbE", resumen: "KVM combinado con Ceph permite clústeres hiperconvergentes tolerantes a fallos de nodo. Es vital separar la red pública de la red de replicación de OSDs.", puntos: ["Usar Jumbo Frames (MTU 9000) en la red de clúster Ceph.", "Mantener mínimo 3 nodos para quorum sin split-brain."], codigo: "ceph -s\nceph osd perf" },
-  a6: { tag: "Protocolos • Windows Server", titulo: "SMB sobre QUIC (UDP 443) como reemplazo de túneles VPN", meta: "Protocolo: SMB 3.1.1 sobre QUIC | Cifrado: TLS 1.3 | Puerto: UDP/443", resumen: "Encapsula el tráfico de carpetas compartidas sobre TLS 1.3 en UDP 443, permitiendo acceso remoto cifrado sin abrir el puerto TCP 445 ni usar VPN.", puntos: ["Cifra cabeceras de transporte contra inspección.", "Autenticación mutua mediante certificados TLS."], codigo: "New-SmbServerCertificateMapping -Name 'empresa.com' -Thumbprint 'A1B2C3D4...' -StoreName My\nSet-SmbServerConfiguration -EnableSMBQUIC $true" },
-  t1: { tag: "Runbook • Windows Server", titulo: "Despliegue automatizado de Active Directory y DNS", meta: "Nivel: Intermedio | Requisitos: IP estática y DNS local 127.0.0.1", resumen: "Instalación de roles AD DS y DNS mediante PowerShell para promover un nuevo Controlador de Dominio y validar servicios críticos tras el reinicio.", puntos: ["Configurar IPv4 estática antes de promover.", "Validar registros SRV y servicios adws, kdc, netlogon y dns."], codigo: "Install-WindowsFeature -Name AD-Domain-Services, DNS -IncludeManagementTools\nInstall-ADDSForest -DomainName 'corp.empresa.local' -DomainNetbiosName 'CORP' -InstallDns:$true -Force:$true\nGet-Service adws, kdc, netlogon, dns" },
-  t2: { tag: "Runbook • Linux Server", titulo: "Endurecimiento del Kernel (sysctl), SSH Ed25519 y UFW", meta: "Nivel: Intermedio | Sistemas: Ubuntu 24.04 LTS / Debian 12+", resumen: "Línea base de seguridad para servidores Linux: activa protección contra SYN flood, filtra tráfico entrante con UFW y bloquea fuerza bruta con Fail2Ban.", puntos: ["Activar tcp_syncookies y rp_filter en sysctl.", "Deshabilitar acceso root por contraseña en OpenSSH."], codigo: "sudo sysctl -w net.ipv4.tcp_syncookies=1\nsudo ufw default deny incoming && sudo ufw allow 22/tcp && sudo ufw --force enable\nsudo apt update && sudo apt install fail2ban -y" },
-  t3: { tag: "Runbook • Networking", titulo: "Segmentación por VLANs, enlaces Trunk y agregación LACP", meta: "Nivel: Avanzado | Protocolos: IEEE 802.1Q, IEEE 802.3ad (LACP)", resumen: "Configuración de Port-Channel redundante (LACP) hacia servidores físicos transportando VLANs etiquetadas para datos, almacenamiento y gestión IPMI.", puntos: ["VLAN 10 (Producción), VLAN 20 (Storage), VLAN 99 (IPMI/iDRAC).", "Usar channel-group mode active en ambos extremos."], codigo: "interface range GigabitEthernet1/0/1 - 2\n switchport mode trunk\n switchport trunk allowed vlan 10,20,99\n channel-group 1 mode active\n spanning-tree portfast trunk" }
-};
-
-let catActual = 'all';
-
-function filtrar(cat, boton) {
-  catActual = cat;
-  document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
-  boton.classList.add('active');
-  aplicarFiltros();
-}
-
-document.getElementById('buscador').addEventListener('input', aplicarFiltros);
-
-function aplicarFiltros() {
-  const texto = document.getElementById('buscador').value.toLowerCase();
-  let vis = 0;
-  document.querySelectorAll('.card').forEach(c => {
-    const ok = (catActual === 'all' || c.dataset.cat.includes(catActual)) && c.innerText.toLowerCase().includes(texto);
-    c.style.display = ok ? 'flex' : 'none';
-    if (ok) vis++;
-  });
-  document.getElementById('vacio').style.display = vis === 0 ? 'block' : 'none';
-}
-
-function abrir(id) {
-  const item = datos[id];
-  const box = document.getElementById('contenidoModal');
-  box.innerHTML = '';
-
-  const tag = document.createElement('div'); tag.className = 'tag'; tag.textContent = item.tag;
-  const h2 = document.createElement('h2'); h2.textContent = item.titulo;
-  const meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = item.meta;
-  const h4Res = document.createElement('h4'); h4Res.textContent = 'Análisis Técnico';
-  const p = document.createElement('p'); p.textContent = item.resumen;
-  const h4Pts = document.createElement('h4'); h4Pts.textContent = 'Puntos Clave en Producción';
-  const ul = document.createElement('ul');
-  item.puntos.forEach(pt => { const li = document.createElement('li'); li.textContent = pt; ul.appendChild(li); });
-  const h4Cmd = document.createElement('h4'); h4Cmd.textContent = 'Comandos / Configuración';
-
-  const wrap = document.createElement('div'); wrap.className = 'code-wrap';
-  const pre = document.createElement('pre'); pre.textContent = item.codigo;
-  const btnCopy = document.createElement('button'); btnCopy.className = 'copy-btn'; btnCopy.textContent = 'Copiar';
-  btnCopy.onclick = function() {
-    navigator.clipboard.writeText(item.codigo);
-    btnCopy.textContent = '¡Copiado!';
-    setTimeout(() => { btnCopy.textContent = 'Copiar'; }, 2000);
-  };
-  wrap.appendChild(btnCopy); wrap.appendChild(pre);
-
-  box.appendChild(tag); box.appendChild(h2); box.appendChild(meta);
-  box.appendChild(h4Res); box.appendChild(p); box.appendChild(h4Pts);
-  box.appendChild(ul); box.appendChild(h4Cmd); box.appendChild(wrap);
-
-  document.getElementById('modal').style.display = 'flex';
-}
-
-function cerrar() { document.getElementById('modal').style.display = 'none'; }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
-</script>
-</body>
+  a1: {
+    tag: "Seguridad Linux • Kernel TCP/MPTCP Stack",
+    titulo: "CVE-2026-98432: Fallo crítico Use-After-Free en inicialización IPv4 TCP/MPTCP",
+    meta: "CVSS: 9.8 (Crítico) | Subsistema: net/ipv4/tcp_ipv4.c & net/mptcp/ | Kernels: 4.4 a 6.11+",
+    resumen: "Se identificó una condición de carrera (Use-After-Free) durante el handshake de sockets IPv4 TCP cuando Multipath TCP (MPTCP) está activo. Un atacante remoto no autenticado puede provocar la liberación prematura de la estructura struct sock mientras un hilo secundario aún mantiene referencias activas, permitiendo lectura de memoria del kernel para evadir KASLR y posterior ejecución de código arbitrario en Ring 0 (root).",
+    puntos: [
+      "Vector de exposición elevado: los binarios compilados con Go 1.24+ y servicios modernos habilitan sockets MPTCP de forma predeterminada.",
+      "Los contenedores privilegiados o con hostNetwork compartido pueden ser utilizados para pivotar hacia el kernel del nodo anfitrión.",
+      "Si no es posible reiniciar el servidor de inmediato para aplicar el kernel parcheado, se debe bloquear la creación de sockets MPTCP vía sysctl o módulos seccomp en Kubernetes/Docker."
+    ],
+    codigo: "# 1. Auditar versión de kernel y verificar si el módulo MPTCP está cargado\nuname -r && lsmod | grep mptcp\n\n# 2. Listar procesos activos utilizando sockets MPTCP\nss -tlpn -f mptcp\n\n# 3. Mitigación inmediata en caliente (sin reinicio)\nsudo sysctl -w net.mptcp.enabled=0\necho 'net.mptcp.enabled = 0' | sudo tee /etc/sysctl.d/90-disable-mptcp.conf"
+  },
+  a2: {
+    tag: "Storage & Hardware • Arquitectura PCIe Gen6",
+    titulo: "SSDs empresariales E1.S PCIe 6.0 (64 GT/s) exigen refrigeración líquida directa",
+    meta: "Bus: PCIe 6.0 x4 (PAM4) | Factor de forma: EDSFF E1.S (15mm/25mm) | TDP: 25W por unidad",
+    resumen: "La transición de señalización NRZ a PAM4 en PCIe 6.0 permite alcanzar 64 GT/s por línea (~256 Gbps bidireccionales en x4), pero incrementa la complejidad de corrección de errores FEC y eleva el consumo térmico por unidad NVMe hasta 25W. En chasis 1U con 24 bahías frontales E1.S (600W solo en almacenamiento), el flujo de aire tradicional llega precalentado a las CPUs posteriores.",
+    puntos: [
+      "Los fabricantes de servidores integran colectores de refrigeración líquida (cold plates) de circuito cerrado directamente sobre las jaulas frontales EDSFF.",
+      "Permite operar los SSDs por debajo de 45°C bajo cargas sostenidas de escritura aleatoria 4K (QD128), evitando el estrangulamiento térmico (Thermal Throttling).",
+      "Reduce la velocidad de los ventiladores PWM del chasis en un 35%, disminuyendo vibraciones que degradan el rendimiento de IOPS."
+    ],
+    codigo: "# 1. Listar controladoras NVMe, versión de firmware y velocidad de enlace PCIe\nsudo nvme list -v\nsudo lspci -vvv -s $(lspci | grep -i 'Non-Volatile' | awk '{print $1}' | head -n1) | grep -E 'LnkCap|LnkSta'\n\n# 2. Monitorear sensores térmicos compuestos y alertas críticas SMART\nsudo nvme smart-log /dev/nvme0n1 | grep -E 'temperature|critical_warning|media_errors'"
+  },
+  a3: {
+    tag: "Windows Server • Migración & Arquitectura",
+    titulo: "Fin de soporte estándar de Windows Server 2022 y arquitectura de Server 2025",
+    meta: "Ciclo de vida: Fin Mainstream Oct 2026 | Destino: Windows Server 2025 (Build 26100+)",
+    resumen: "Con el cierre del soporte estándar de Windows Server 2022, los nuevos desarrollos de seguridad y rendimiento se concentran en Windows Server 2025. Esta edición introduce bases de datos Active Directory (NTDS.dit) con páginas de 32 KB (superando el límite histórico de 8 KB), dMSA (Delegated Managed Service Accounts) y Hotpatching habilitado mediante Azure Arc.",
+    puntos: [
+      "Hotpatching aplica actualizaciones de seguridad en memoria sin reiniciar el sistema operativo, reduciendo los reinicios obligatorios a solo 4 veces al año.",
+      "Para Controladores de Dominio, la mejor práctica es desplegar servidores Server 2025 limpios, promoverlos, transferir los 5 roles FSMO y degradar los nodos 2022.",
+      "El nuevo almacenamiento NVMe nativo en Server 2025 mejora hasta un 70% las IOPS respecto a la pila SCSI heredada de Server 2022."
+    ],
+    codigo: "# 1. Auditar versión exacta, compilación y roles FSMO actuales\nGet-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, OsBuildNumber\nnetdom query fsmo\n\n# 2. Verificar estado de replicación de Active Directory antes de migrar\nrepadmin /replsummary\ndcdiag /v /c /d /e /s:$env:COMPUTERNAME > C:\\diagnostico_ad.txt"
+  },
+  a4: {
+    tag: "Redes Troncales • Ultra Ethernet Consortium",
+    titulo: "Ultra Ethernet (UEC 1.1) y NICs de 800GbE en arquitecturas Leaf-Spine",
+    meta: "Estándar: UEC Specification 1.1 | Óptica: OSFP / QSFP-DD 800G | Transporte: UET",
+    resumen: "Las redes de alta densidad y clústeres de cómputo distribuido están migrando de RoCEv2 hacia Ultra Ethernet (UEC 1.1). Mientras RoCEv2 requiere redes sin pérdida estrictas mediante PFC (Priority Flow Control) —propensas a bloqueos en cascada—, el protocolo Ultra Ethernet Transport (UET) permite dispersión de paquetes por flujo (packet spraying) en todos los enlaces ECMP y entrega desordenada directa en memoria.",
+    puntos: [
+      "Elimina el problema de Head-of-Line Blocking en switches Top-of-Rack y Spine sin necesidad de configurar búferes complejos PFC/ECN.",
+      "Telemetría de congestión en tiempo real entre el emisor y la NIC receptora para ajustar la ventana de transmisión en microsegundos.",
+      "Soporta cifrado a velocidad de línea (800 Gbps) mediante PSP (Packet Security Protocol) integrado en el hardware de la SmartNIC."
+    ],
+    codigo: "# 1. Verificar negociación de velocidad de enlace, FEC y errores físicos en NIC\nethtool eth0 | grep -E 'Speed|Duplex|FEC|Link detected'\nethtool -S eth0 | grep -iE 'err|drop|pause'\n\n# 2. Inspeccionar interfaces RDMA / RoCE / UET activas y su MTU\nrdma link show\nip -d link show eth0 | grep mtu"
+  },
+  a5: {
+    tag: "Virtualización • Linux HCI & Ceph Storage",
+    titulo: "Consolidación de clústeres KVM/Proxmox con almacenamiento Ceph NVMe",
+    meta: "Hipervisor: KVM / QEMU / Proxmox VE | Storage: Ceph Reef/Squid | Red: Dual 100GbE",
+    resumen: "La arquitectura hiperconvergente (HCI) basada en KVM y Ceph permite ejecutar cómputo y almacenamiento distribuido en los mismos nodos físicos sin puntos únicos de fallo. Para garantizar latencias inferiores a 1 ms en escrituras síncronas (réplica x3), es indispensable aislar físicamente la red pública de clientes de la red interna de replicación entre OSDs.",
+    puntos: [
+      "Configurar MTU 9000 (Jumbo Frames) de extremo a extremo (NICs, bonds LACP y switches) en las VLANs de almacenamiento Ceph.",
+      "Asignar un dispositivo NVMe empresarial con protección PLP (Power Loss Protection) dedicado por cada OSD y evitar controladoras RAID por hardware (usar modo HBA/IT).",
+      "Mantener un número impar de monitores (3 o 5 MONs) para garantizar el quórum Paxos ante la caída simultánea de un rack."
+    ],
+    codigo: "# 1. Verificar salud global del clúster, quórum de monitores y rendimiento OSD\nceph -s\nceph osd perf\n\n# 2. Comprobar que Jumbo Frames (MTU 9000) funciona sin fragmentación entre nodos\nping -M do -s 8972 -c 4 10.10.20.12"
+  },
+  a6: {
+    tag: "Protocolos & Seguridad • Windows Server",
+    titulo: "SMB sobre QUIC (UDP 443) como reemplazo de concentradores VPN",
+    meta: "Protocolo: SMB 3.1.1 sobre QUIC | Cifrado: TLS 1.3 obligatorio | Puerto: UDP/443",
+    resumen: "SMB sobre QUIC encapsula el protocolo de archivos SMB 3.1.1 dentro de túneles cifrados TLS 1.3 sobre UDP 443. Esto permite que equipos remotos o sucursales monten recursos compartidos corporativos directamente a través de internet de forma segura, eliminando la necesidad de túneles VPN tradicionales y manteniendo cerrado el puerto TCP 445.",
+    puntos: [
+      "Protege tanto la carga útil como las cabeceras de transporte contra inspección profunda de paquetes (DPI) y ataques de repetición.",
+      "Soporta control de acceso basado en certificados de cliente (Client Certificate Access Control), bloqueando conexiones de dispositivos no autorizados antes de autenticar Kerberos/NTLM.",
+      "Si el puerto UDP 443 está bloqueado en una red pública, el cliente realiza fallback automático y transparente a TCP 445 si está disponible."
+    ],
+    codigo: "# 1. Vincular certificado TLS al servidor SMB sobre QUIC (PowerShell)\nNew-SmbServerCertificateMapping -Name '://empresa.com' -Thumbprint 'A1B2C3D4E5F6...' -StoreName My\n\n# 2. Habilitar SMB sobre QUIC y restringir acceso por certificado de cliente\nSet-SmbServerConfiguration -EnableSMBQUIC $true\nGrant-SmbClientCertificateAccess -Name '://empresa.com' -Issuer 'CN=Enterprise-CA'"
+  },
+  t1: {
+    tag: "Runbook • Windows Server Core / Desktop",
+    titulo: "Despliegue automatizado de Active Directory DS, DNS y sitios AD",
+    meta: "Nivel: Intermedio/Avanzado | Requisitos: IPv4 estática, NTP sincronizado, clave DSRM",
+    resumen: "Procedimiento estandarizado para aprovisionar un Controlador de Dominio principal mediante PowerShell. Incluye validación previa de interfaces de red, instalación de binarios AD DS y DNS integrado, creación del bosque corporativo y verificación posterior de registros SRV y servicios críticos.",
+    puntos: [
+      "Paso 1: Configurar dirección IP estática y apuntar el DNS primario de la tarjeta a su propia dirección IPv4.",
+      "Paso 2: Ejecutar Install-ADDSForest definiendo el nivel funcional del bosque y dominio en Windows Server 2025/2022.",
+      "Paso 3: Tras el reinicio automático, validar los registros _ldap y _kerberos en la zona DNS y configurar un origen NTP externo confiable."
+    ],
 </html>
 </style>
 </head>
