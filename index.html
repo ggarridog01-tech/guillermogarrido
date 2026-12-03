@@ -55,7 +55,58 @@ pre { background: #050811; border: 1px solid #1e293b; padding: 14px; border-radi
 .copy-btn { position: absolute; top: 8px; right: 8px; background: #1e293b; color: #fff; border: 1px solid #334155; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; }
 footer { text-align: center; padding: 25px 5%; border-top: 1px solid #1e293b; color: #94a3b8; margin-top: 40px; font-size: 0.9rem; }
 footer a { color: #38bdf8; text-decoration: none; }
-  ```html
+ ```html
+</style>
+</head>
+<body>
+<header>
+  <a href="#" class="logo">Server<span>Pulse</span></a>
+  <nav><a href="#noticias">Actualidad</a><a href="#contenedores">Contenedores</a><a href="#tutoriales">Runbooks</a></nav>
+</header>
+<section class="hero">
+  <h1>Actualidad Técnica de Servidores, Kernel, Contenedores y Redes</h1>
+  <p>Análisis de arquitectura empresarial, vulnerabilidades CVE, Kubernetes y guías de administración por Guillermo Garrido.</p>
+  <div class="controls">
+    <input type="text" id="buscador" placeholder="Buscar CVE, kernel, PCIe 6, Docker, Cilium, Windows Server, VLAN...">
+    <div class="btns">
+      <button class="btn active" onclick="filtrar('all', this)">Todos (12)</button>
+      <button class="btn" onclick="filtrar('noticias', this)">Actualidad</button>
+      <button class="btn" onclick="filtrar('contenedores', this)">Contenedores</button>
+      <button class="btn" onclick="filtrar('linux', this)">Linux</button>
+      <button class="btn" onclick="filtrar('windows', this)">Windows Server</button>
+      <button class="btn" onclick="filtrar('redes', this)">Redes</button>
+    </div>
+  </div>
+</section>
+<main>
+  <p id="vacio" style="display:none; text-align:center; padding:25px; background:#111827; border-radius:12px;">No hay resultados.</p>
+  <h2 id="noticias">Actualidad Técnica & Arquitectura</h2>
+  <div class="grid">
+    <div class="card" data-cat="noticias linux" onclick="abrir('a1')"><div><div class="card-top"><span class="tag">Seguridad Linux</span><span class="sev sev-crit">CVSS 9.8</span></div><h3>CVE-2026-98432: Fallo crítico Use-After-Free en pila TCP/MPTCP</h3><p>Vulnerabilidad en conexiones IPv4 TCP afecta distribuciones RHEL y Ubuntu con ejecución remota como root.</p></div><div class="card-foot"><span>Kernel</span><span>Ver análisis →</span></div></div>
+    <div class="card" data-cat="noticias redes" onclick="abrir('a2')"><div><div class="card-top"><span class="tag">Storage & Hardware</span><span class="sev">PCIe Gen6</span></div><h3>SSDs empresariales E1.S PCIe 6.0 exigen refrigeración líquida</h3><p>El consumo de 25W por unidad flash en arreglos 1U obliga a extender placas frías a las bahías NVMe.</p></div><div class="card-foot"><span>Data Center</span><span>Ver specs →</span></div></div>
+    <div class="card" data-cat="noticias windows" onclick="abrir('a3')"><div><div class="card-top"><span class="tag">Windows Server</span><span class="sev">Ciclo de Vida</span></div><h3>Fin de soporte estándar de Windows Server 2022 y salto a 2025</h3><p>Evaluación de rutas de migración, licenciamiento por núcleo y adopción de Hotpatching sin reinicio.</p></div><div class="card-foot"><span>Microsoft</span><span>Ver comparativa →</span></div></div>
+    <div class="card" data-cat="noticias redes" onclick="abrir('a4')"><div><div class="card-top"><span class="tag">Redes Troncal</span><span class="sev">800GbE</span></div><h3>Ultra Ethernet (UEC 1.1) y NICs 800G desplazan enlaces propietarios</h3><p>El transporte UET introduce packet spraying multipaso y control de congestión para clústeres.</p></div><div class="card-foot"><span>Switching</span><span>Ver arquitectura →</span></div></div>
+    <div class="card" data-cat="noticias linux" onclick="abrir('a5')"><div><div class="card-top"><span class="tag">Virtualización</span><span class="sev">Linux HCI</span></div><h3>Clústeres KVM/Proxmox con almacenamiento distribuido Ceph NVMe</h3><p>Arquitecturas hiperconvergentes open source reducen latencia usando redes dedicadas de 100GbE.</p></div><div class="card-foot"><span>Hypervisor</span><span>Ver arquitectura →</span></div></div>
+    <div class="card" data-cat="noticias windows" onclick="abrir('a6')"><div><div class="card-top"><span class="tag">Protocolos</span><span class="sev">Seguridad</span></div><h3>SMB sobre QUIC (UDP 443) como reemplazo de túneles VPN</h3><p>El cifrado TLS 1.3 sobre QUIC permite acceso seguro a carpetas sin exponer el puerto TCP 445.</p></div><div class="card-foot"><span>Windows Server</span><span>Ver detalles →</span></div></div>
+  </div>
+  <h2 id="contenedores" class="cnt">Contenedores & Kubernetes</h2>
+  <div class="grid">
+    <div class="card cnt-card" data-cat="contenedores linux" onclick="abrir('c1')"><div><div class="card-top"><span class="tag">Docker • Seguridad</span><span class="sev">Rootless</span></div><h3>Docker Rootless, User Namespaces y perfiles Seccomp en producción</h3><p>Ejecución del demonio Docker sin privilegios de root para mitigar vulnerabilidades de escape.</p></div><div class="card-foot"><span>Container Runtime</span><span>Ver guía →</span></div></div>
+    <div class="card cnt-card" data-cat="contenedores redes" onclick="abrir('c2')"><div><div class="card-top"><span class="tag">Kubernetes • CNI</span><span class="sev">eBPF</span></div><h3>Migración de kube-proxy (iptables) hacia Cilium con plano eBPF</h3><p>Eliminación de cuellos de botella en clústeres mediante enrutamiento directo en kernel y Hubble.</p></div><div class="card-foot"><span>K8s Networking</span><span>Ver arquitectura →</span></div></div>
+    <div class="card cnt-card" data-cat="contenedores" onclick="abrir('c3')"><div><div class="card-top"><span class="tag">Kubernetes • Hardening</span><span class="sev">Zero Trust</span></div><h3>Pod Security Admission (Restricted) y NetworkPolicies Deny-All</h3><p>Bloqueo de contenedores privilegiados, sistemas de archivos de solo lectura y microsegmentación.</p></div><div class="card-foot"><span>K8s Security</span><span>Abrir manifiestos →</span></div></div>
+  </div>
+  <h2 id="tutoriales" class="tut">Runbooks & Guías de Implementación</h2>
+  <div class="grid">
+    <div class="card tut-card" data-cat="windows" onclick="abrir('t1')"><div><div class="card-top"><span class="tag">Runbook • Windows</span><span class="sev">PowerShell</span></div><h3>Despliegue automatizado de Active Directory y DNS</h3><p>Validación de IP estática, instalación de binarios AD DS y promoción de bosque corporativo.</p></div><div class="card-foot"><span>Active Directory</span><span>Abrir comandos →</span></div></div>
+    <div class="card tut-card" data-cat="linux" onclick="abrir('t2')"><div><div class="card-top"><span class="tag">Runbook • Linux</span><span class="sev">Sysctl & SSH</span></div><h3>Endurecimiento del Kernel (sysctl), SSH Ed25519 y UFW</h3><p>Parámetros contra SYN flood, desactivación de acceso por contraseña y bloqueo con Fail2Ban.</p></div><div class="card-foot"><span>Hardening</span><span>Abrir comandos →</span></div></div>
+    <div class="card tut-card" data-cat="redes" onclick="abrir('t3')"><div><div class="card-top"><span class="tag">Runbook • Redes</span><span class="sev">802.1Q / LACP</span></div><h3>Segmentación por VLANs, enlaces Trunk y agregación LACP</h3><p>Aislamiento de planos de datos, gestión IPMI/iDRAC y redundancia hacia switches Top-of-Rack.</p></div><div class="card-foot"><span>Switching</span><span>Abrir comandos →</span></div></div>
+  </div>
+</main>
+<div class="modal" id="modal" onclick="if(event.target===this) cerrar()">
+  <div class="modal-box"><button class="close" onclick="cerrar()">&times;</button><div id="contenidoModal"></div></div>
+</div>
+<footer>© 2026 ServerPulse — Creado por <strong>Guillermo Garrido</strong> (<a href="https://github.com" target="_blank">@ggarridog01-tech</a>)</footer>
+```
 <script>
 const datos = {
   a1: { tag: "Seguridad Linux • Kernel TCP/MPTCP", titulo: "CVE-2026-98432: Fallo crítico Use-After-Free en pila TCP/MPTCP", meta: "CVSS: 9.8 (Crítico) | Subsistema: net/ipv4/tcp_ipv4.c & net/mptcp/ | Kernels: 4.4 a 6.11+", resumen: "Condición de carrera (Use-After-Free) durante el handshake de sockets IPv4 TCP cuando Multipath TCP (MPTCP) está activo. Permite a un atacante remoto no autenticado evadir KASLR y ejecutar código arbitrario en Ring 0 (root).", puntos: ["Binarios compilados con Go 1.24+ habilitan sockets MPTCP por defecto.", "Contenedores privilegiados o con hostNetwork pueden pivotar al kernel anfitrión.", "Bloquear creación de sockets MPTCP vía sysctl como mitigación inmediata."], codigo: "uname -r && lsmod | grep mptcp\nss -tlpn -f mptcp\nsudo sysctl -w net.mptcp.enabled=0" },
@@ -117,3 +168,8 @@ function filtrar(cat, boton) {
   <div class="grid">
     <div class="card cnt-card" data-cat="contenedores linux" onclick="abrir('c1')"><div><div class="card-top"><span class="tag">Docker • Seguridad</span><span class="sev">Rootless</span></div><h3>Docker Rootless, User Namespaces y perfiles Seccomp en producción</h3><p>Ejecución del demonio Docker sin privilegios de root para mitigar vulnerabilidades de escape.</p></div><div class="card-foot"><span>Container Runtime</span><span>Ver guía →</span></div></div>
     <div class="card cnt-card" data-cat="contenedores redes" onclick="abrir('c2')"><div><div class="card-top"><span class="tag">Kubernetes • CNI</span><span class="sev">eBPF</span></div><h3>Migración de kube-proxy (iptables) hacia Cilium con plano eBPF</h3><p>Eliminación de cuellos de botella en clústeres mediante enrutamiento directo en kernel y Hubble.</p></div><div class="card-foot"><span>K8s Networking</span><span>Ver arquitectura →</span></div></div>
+  ```html
+</script>
+</body>
+</html>
+```
