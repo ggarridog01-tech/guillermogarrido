@@ -7,73 +7,58 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #090d16; color: #f1f5f9; line-height: 1.6; }
-
-header { background: rgba(9, 13, 22, 0.95); border-bottom: 1px solid #1e293b; padding: 16px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #090d16; color: #f1f5f9; line-height: 1.6; }
+header { background: #090d16; border-bottom: 1px solid #1e293b; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
 .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; }
 .logo span { color: #38bdf8; }
 .dot { width: 10px; height: 10px; background: #10b981; border-radius: 50%; box-shadow: 0 0 8px #10b981; }
-nav a { color: #94a3b8; text-decoration: none; margin-left: 22px; font-size: 0.95rem; font-weight: 500; transition: 0.2s; }
+nav a { color: #94a3b8; text-decoration: none; margin-left: 20px; font-size: 0.95rem; font-weight: 500; }
 nav a:hover { color: #38bdf8; }
-
-.hero { max-width: 1180px; margin: 0 auto; padding: 45px 5% 35px; border-bottom: 1px solid #1e293b; }
-.hero-badge { display: inline-block; background: rgba(56, 189, 248, 0.12); color: #38bdf8; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 12px; }
-.hero h1 { font-size: 2.3rem; margin-bottom: 12px; line-height: 1.2; }
-.hero p { color: #94a3b8; max-width: 720px; font-size: 1.05rem; margin-bottom: 26px; }
-
-.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.controls input { flex: 1; min-width: 260px; padding: 12px 16px; border-radius: 8px; border: 1px solid #334155; background: #111827; color: #fff; font-size: 0.95rem; outline: none; }
-.controls input:focus { border-color: #38bdf8; }
+.hero { max-width: 1180px; margin: 0 auto; padding: 40px 5% 30px; border-bottom: 1px solid #1e293b; }
+.badge { display: inline-block; background: rgba(56,189,248,0.12); color: #38bdf8; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px; }
+.hero h1 { font-size: 2.2rem; margin-bottom: 10px; line-height: 1.2; }
+.hero p { color: #94a3b8; max-width: 720px; margin-bottom: 24px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; }
+.controls input { flex: 1; min-width: 250px; padding: 12px 15px; border-radius: 8px; border: 1px solid #334155; background: #111827; color: #fff; font-size: 0.95rem; }
 .btns { display: flex; flex-wrap: wrap; gap: 8px; }
-.btn { background: #111827; border: 1px solid #1e293b; color: #94a3b8; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: 0.2s; }
+.btn { background: #111827; border: 1px solid #1e293b; color: #94a3b8; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
 .btn.active, .btn:hover { background: #38bdf8; color: #090d16; border-color: #38bdf8; }
-
-main { max-width: 1180px; margin: 0 auto; padding: 30px 5%; }
-.sec-head { display: flex; justify-content: space-between; align-items: center; margin: 35px 0 20px; }
-h2 { font-size: 1.45rem; border-left: 4px solid #38bdf8; padding-left: 12px; scroll-margin-top: 85px; }
+main { max-width: 1180px; margin: 0 auto; padding: 25px 5%; }
+h2 { font-size: 1.4rem; margin: 30px 0 18px; border-left: 4px solid #38bdf8; padding-left: 12px; scroll-margin-top: 85px; }
 h2.tut { border-color: #a855f7; }
-
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
-.card { background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 22px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
-.card:hover { transform: translateY(-4px); border-color: #38bdf8; background: #162033; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+.card { background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+.card:hover { transform: translateY(-3px); border-color: #38bdf8; background: #162033; }
 .card.tut-card:hover { border-color: #a855f7; }
-
-.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.tag { font-size: 0.72rem; text-transform: uppercase; color: #38bdf8; font-weight: 700; letter-spacing: 0.8px; }
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.tag { font-size: 0.72rem; text-transform: uppercase; color: #38bdf8; font-weight: 700; }
 .tut-card .tag { color: #a855f7; }
-.severity { font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; font-weight: 700; background: #1e293b; color: #cbd5e1; }
-.sev-crit { background: rgba(239, 68, 68, 0.2); color: #f87171; }
-.sev-new { background: rgba(16, 185, 129, 0.2); color: #34d399; }
-
-.card h3 { font-size: 1.15rem; margin-bottom: 10px; color: #f8fafc; line-height: 1.35; }
-.card p { color: #94a3b8; font-size: 0.92rem; margin-bottom: 18px; }
-.card-foot { border-top: 1px solid #1e293b; padding-top: 12px; display: flex; justify-content: space-between; font-size: 0.82rem; color: #64748b; }
+.sev { font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; font-weight: 700; background: #1e293b; color: #cbd5e1; }
+.sev-crit { background: rgba(239,68,68,0.2); color: #f87171; }
+.sev-new { background: rgba(16,185,129,0.2); color: #34d399; }
+.card h3 { font-size: 1.12rem; margin-bottom: 8px; color: #f8fafc; line-height: 1.35; }
+.card p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 16px; }
+.card-foot { border-top: 1px solid #1e293b; padding-top: 10px; display: flex; justify-content: space-between; font-size: 0.82rem; color: #64748b; }
 .card-foot span:last-child { color: #38bdf8; font-weight: 600; }
 .tut-card .card-foot span:last-child { color: #a855f7; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; background: #111827; padding: 24px; border-radius: 12px; border: 1px solid #1e293b; margin-top: 15px; }
-.stats h4 { color: #38bdf8; font-size: 1.7rem; margin-bottom: 4px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; background: #111827; padding: 22px; border-radius: 12px; border: 1px solid #1e293b; }
+.stats h4 { color: #38bdf8; font-size: 1.65rem; }
 .stats p { color: #94a3b8; font-size: 0.88rem; }
-
-.modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); z-index: 100; justify-content: center; align-items: center; padding: 20px; }
-.modal-box { background: #0f172a; border: 1px solid #334155; border-radius: 14px; max-width: 760px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 30px; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.7); }
-.close { position: absolute; top: 18px; right: 20px; background: #1e293b; border: none; color: #fff; font-size: 1.3rem; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; }
-.close:hover { background: #334155; }
-.modal-box h2 { border: none; padding: 0; margin: 10px 0 8px; font-size: 1.55rem; color: #fff; }
-.meta-line { font-size: 0.85rem; color: #64748b; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #1e293b; }
-.modal-box h4 { color: #38bdf8; font-size: 1rem; margin: 18px 0 8px; text-transform: uppercase; letter-spacing: 0.5px; }
-.modal-box p { color: #cbd5e1; margin-bottom: 12px; font-size: 0.96rem; }
-.modal-box ul { margin-left: 20px; margin-bottom: 16px; color: #cbd5e1; }
-.modal-box li { margin-bottom: 6px; font-size: 0.95rem; }
-
-.code-wrap { position: relative; margin-top: 12px; }
-pre { background: #050811; border: 1px solid #1e293b; padding: 14px; border-radius: 8px; color: #38bdf8; overflow-x: auto; font-size: 0.88rem; font-family: Consolas, monospace; line-height: 1.5; }
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 100; justify-content: center; align-items: center; padding: 20px; }
+.modal-box { background: #0f172a; border: 1px solid #334155; border-radius: 14px; max-width: 750px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 28px; position: relative; }
+.close { position: absolute; top: 16px; right: 18px; background: #1e293b; border: none; color: #fff; font-size: 1.3rem; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; }
+.modal-box h2 { border: none; padding: 0; margin: 8px 0; font-size: 1.5rem; }
+.meta { font-size: 0.84rem; color: #64748b; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #1e293b; }
+.modal-box h4 { color: #38bdf8; font-size: 0.95rem; margin: 16px 0 6px; text-transform: uppercase; }
+.modal-box p, .modal-box li { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 8px; }
+.modal-box ul { margin-left: 20px; margin-bottom: 14px; }
+.code-wrap { position: relative; margin-top: 10px; }
+pre { background: #050811; border: 1px solid #1e293b; padding: 14px; border-radius: 8px; color: #38bdf8; overflow-x: auto; font-size: 0.86rem; font-family: Consolas, monospace; }
 .copy-btn { position: absolute; top: 8px; right: 8px; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; }
 .copy-btn:hover { background: #38bdf8; color: #090d16; }
-
-footer { text-align: center; padding: 30px 5%; border-top: 1px solid #1e293b; color: #94a3b8; margin-top: 50px; font-size: 0.9rem; }
+footer { text-align: center; padding: 28px 5%; border-top: 1px solid #1e293b; color: #94a3b8; margin-top: 45px; font-size: 0.9rem; }
 footer a { color: #38bdf8; text-decoration: none; }
-@media (max-width: 600px) { .hero h1 { font-size: 1.75rem; } nav { display: none; } }
+@media (max-width: 600px) { .hero h1 { font-size: 1.7rem; } nav { display: none; } }
 </style>
 </head>
 <body>
@@ -82,17 +67,17 @@ footer a { color: #38bdf8; text-decoration: none; }
   <a href="#" class="logo"><span class="dot"></span>Server<span>Pulse</span></a>
   <nav>
     <a href="#noticias">Actualidad</a>
-    <a href="#tutoriales">Runbooks & Guías</a>
+    <a href="#tutoriales">Runbooks</a>
     <a href="#metricas">Estándares</a>
   </nav>
 </header>
 
 <section class="hero">
-  <span class="hero-badge">BOLETÍN TÉCNICO DE INFRAESTRUCTURA • 2026</span>
+  <span class="badge">BOLETÍN TÉCNICO DE INFRAESTRUCTURA • 2026</span>
   <h1>Actualidad de Servidores, Kernel, Almacenamiento y Redes</h1>
   <p>Análisis de arquitectura empresarial, vulnerabilidades críticas (CVE), virtualización y guías de administración por Guillermo Garrido.</p>
   <div class="controls">
-    <input type="text" id="buscador" placeholder="Filtrar por CVE, kernel, PCIe 6, Windows Server, VLAN, Proxmox...">
+    <input type="text" id="buscador" placeholder="Filtrar por CVE, kernel, PCIe 6, Windows Server, VLAN, Ceph...">
     <div class="btns">
       <button class="btn active" onclick="filtrar('all', this)">Todos (9)</button>
       <button class="btn" onclick="filtrar('noticias', this)">Actualidad (6)</button>
@@ -104,42 +89,56 @@ footer a { color: #38bdf8; text-decoration: none; }
 </section>
 
 <main>
-  <p id="vacio" style="display:none; text-align:center; padding:30px; background:#111827; border-radius:12px; border:1px solid #1e293b;">No se encontraron artículos que coincidan con el filtro aplicado.</p>
+  <p id="vacio" style="display:none; text-align:center; padding:25px; background:#111827; border-radius:12px;">No se encontraron artículos con ese filtro.</p>
 
   <div id="secNoticias">
-    <div class="sec-head"><h2 id="noticias">Actualidad Técnica & Arquitectura</h2></div>
+    <h2 id="noticias">Actualidad Técnica & Arquitectura</h2>
     <div class="grid">
-
       <div class="card" data-cat="noticias linux" onclick="abrir('a1')">
         <div>
-          <div class="card-top"><span class="tag">Seguridad Linux • Kernel</span><span class="severity sev-crit">CVSS 9.8</span></div>
-          <h3>CVE-2026-98432: Fallo crítico Use-After-Free en la pila TCP/MPTCP</h3>
-          <p>Vulnerabilidad en el manejo de conexiones IPv4 TCP afecta distribuciones empresariales RHEL y Ubuntu con ejecución remota como root.</p>
+          <div class="card-top"><span class="tag">Seguridad Linux • Kernel</span><span class="sev sev-crit">CVSS 9.8</span></div>
+          <h3>CVE-2026-98432: Fallo crítico Use-After-Free en pila TCP/MPTCP</h3>
+          <p>Vulnerabilidad en conexiones IPv4 TCP afecta distribuciones RHEL y Ubuntu con ejecución remota como root.</p>
         </div>
-        <div class="card-foot"><span>Kernel Networking</span><span>Ver análisis y mitigación →</span></div>
+        <div class="card-foot"><span>Kernel Networking</span><span>Ver análisis →</span></div>
       </div>
 
       <div class="card" data-cat="noticias redes" onclick="abrir('a2')">
         <div>
-          <div class="card-top"><span class="tag">Storage & Hardware</span><span class="severity sev-new">PCIe Gen6</span></div>
-          <h3>SSDs empresariales E1.S PCIe 6.0 exigen refrigeración líquida directa</h3>
-          <p>El consumo de 25W por unidad flash en arreglos de alta densidad obliga a extender placas frías (cold plates) hacia las bahías NVMe.</p>
+          <div class="card-top"><span class="tag">Storage & Hardware</span><span class="sev sev-new">PCIe Gen6</span></div>
+          <h3>SSDs empresariales E1.S PCIe 6.0 exigen refrigeración líquida</h3>
+          <p>El consumo de 25W por unidad flash en arreglos 1U obliga a extender placas frías (cold plates) a las bahías NVMe.</p>
         </div>
-        <div class="card-foot"><span>Data Center Hardware</span><span>Ver especificaciones →</span></div>
+        <div class="card-foot"><span>Data Center</span><span>Ver specs →</span></div>
       </div>
 
       <div class="card" data-cat="noticias windows" onclick="abrir('a3')">
         <div>
-          <div class="card-top"><span class="tag">Windows Server</span><span class="severity">Ciclo de Vida</span></div>
-          <h3>Fin de soporte estándar de Windows Server 2022 y transición a 2025</h3>
-          <p>Evaluación técnica de rutas de actualización in-place, licenciamiento por núcleo y adopción de Hotpatching sin reinicio.</p>
+          <div class="card-top"><span class="tag">Windows Server</span><span class="sev">Ciclo de Vida</span></div>
+          <h3>Fin de soporte estándar de Windows Server 2022 y salto a 2025</h3>
+          <p>Evaluación de rutas de migración, licenciamiento por núcleo y adopción de Hotpatching sin reinicio.</p>
         </div>
-        <div class="card-foot"><span>Microsoft Enterprise</span><span>Ver comparativa →</span></div>
+        <div class="card-foot"><span>Microsoft</span><span>Ver comparativa →</span></div>
       </div>
 
       <div class="card" data-cat="noticias redes" onclick="abrir('a4')">
         <div>
-          <div class="card-top"><span class="tag">Redes Troncal • IA</span><span class="severity sev-new">800GbE</span></div>
-          <h3>Ultra Ethernet (UEC 1.1) y NICs de 800G desplazan enlaces propietarios</h3>
-          <p>El transporte UET introduce packet spraying multipaso y control de congestión en el receptor para clústeres de alto rendimiento.</p>
+          <div class="card-top"><span class="tag">Redes Troncal • IA</span><span class="sev sev-new">800GbE</span></div>
+          <h3>Ultra Ethernet (UEC 1.1) y NICs 800G desplazan enlaces propietarios</h3>
+          <p>El transporte UET introduce packet spraying multipaso y control de congestión en receptor para clústeres.</p>
         </div>
+        <div class="card-foot"><span>Switching</span><span>Ver arquitectura →</span></div>
+      </div>
+
+      <div class="card" data-cat="noticias linux" onclick="abrir('a5')">
+        <div>
+          <div class="card-top"><span class="tag">Virtualización • Linux</span><span class="sev">Hypervisor</span></div>
+          <h3>Clústeres KVM/Proxmox con almacenamiento distribuido Ceph NVMe</h3>
+          <p>Arquitecturas hiperconvergentes open source reducen latencia de replicación usando redes dedicadas de 100GbE.</p>
+        </div>
+        <div class="card-foot"><span>Virtualización</span><span>Ver arquitectura →</span></div>
+      </div>
+
+      <div class="card" data-cat="noticias windows" onclick="abrir('a6')">
+        <div>
+          <div class="card-top"><span class="tag">Protocolos • Windows</span><span class="sev">Seguridad</span></div>
