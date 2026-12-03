@@ -51,69 +51,7 @@ pre { background: #050811; border: 1px solid #1e293b; padding: 14px; border-radi
 .copy-btn { position: absolute; top: 8px; right: 8px; background: #1e293b; color: #fff; border: 1px solid #334155; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; }
 footer { text-align: center; padding: 25px 5%; border-top: 1px solid #1e293b; color: #94a3b8; margin-top: 40px; font-size: 0.9rem; }
 footer a { color: #38bdf8; text-decoration: none; }
-</style>
-</head>
-<body>
-<header>
-  <a href="#" class="logo">Server<span>Pulse</span></a>
-  <nav><a href="#noticias">Actualidad</a><a href="#tutoriales">Runbooks</a></nav>
-</header>
-<section class="hero">
-  <h1>Actualidad Técnica de Servidores, Kernel y Redes</h1>
-  <p>Análisis de arquitectura empresarial, vulnerabilidades CVE y guías de administración por Guillermo Garrido.</p>
-  <div class="controls">
-    <input type="text" id="buscador" placeholder="Buscar CVE, kernel, PCIe 6, Windows Server, VLAN...">
-    <div class="btns">
-      <button class="btn active" onclick="filtrar('all', this)">Todos</button>
-      <button class="btn" onclick="filtrar('noticias', this)">Actualidad</button>
-      <button class="btn" onclick="filtrar('linux', this)">Linux</button>
-      <button class="btn" onclick="filtrar('windows', this)">Windows Server</button>
-      <button class="btn" onclick="filtrar('redes', this)">Redes</button>
-    </div>
-  </div>
-</section>
-<main>
-  <p id="vacio" style="display:none; text-align:center; padding:25px; background:#111827; border-radius:12px;">No hay resultados.</p>
-  <h2 id="noticias">Actualidad Técnica & Arquitectura</h2>
-  <div class="grid">
-    <div class="card" data-cat="noticias linux" onclick="abrir('a1')">
-      <div><div class="card-top"><span class="tag">Seguridad Linux</span><span class="sev sev-crit">CVSS 9.8</span></div><h3>CVE-2026-98432: Fallo crítico Use-After-Free en pila TCP/MPTCP</h3><p>Vulnerabilidad en conexiones IPv4 TCP afecta distribuciones RHEL y Ubuntu con ejecución remota como root.</p></div>
-      <div class="card-foot"><span>Kernel</span><span>Ver análisis →</span></div>
-    </div>
-    <div class="card" data-cat="noticias redes" onclick="abrir('a2')">
-      <div><div class="card-top"><span class="tag">Storage & Hardware</span><span class="sev">PCIe Gen6</span></div><h3>SSDs empresariales E1.S PCIe 6.0 exigen refrigeración líquida</h3><p>El consumo de 25W por unidad flash en arreglos 1U obliga a extender placas frías a las bahías NVMe.</p></div>
-      <div class="card-foot"><span>Data Center</span><span>Ver specs →</span></div>
-    </div>
-    <div class="card" data-cat="noticias windows" onclick="abrir('a3')">
-      <div><div class="card-top"><span class="tag">Windows Server</span><span class="sev">Ciclo de Vida</span></div><h3>Fin de soporte estándar de Windows Server 2022 y salto a 2025</h3><p>Evaluación de rutas de migración, licenciamiento por núcleo y adopción de Hotpatching sin reinicio.</p></div>
-      <div class="card-foot"><span>Microsoft</span><span>Ver comparativa →</span></div>
-    </div>
-    <div class="card" data-cat="noticias redes" onclick="abrir('a4')">
-      <div><div class="card-top"><span class="tag">Redes Troncal</span><span class="sev">800GbE</span></div><h3>Ultra Ethernet (UEC 1.1) y NICs 800G desplazan enlaces propietarios</h3><p>El transporte UET introduce packet spraying multipaso y control de congestión para clústeres.</p></div>
-      <div class="card-foot"><span>Switching</span><span>Ver arquitectura →</span></div>
-    </div>
-    <div class="card" data-cat="noticias linux" onclick="abrir('a5')">
-      <div><div class="card-top"><span class="tag">Virtualización</span><span class="sev">Linux HCI</span></div><h3>Clústeres KVM/Proxmox con almacenamiento distribuido Ceph NVMe</h3><p>Arquitecturas hiperconvergentes open source reducen latencia usando redes dedicadas de 100GbE.</p></div>
-      <div class="card-foot"><span>Hypervisor</span><span>Ver arquitectura →</span></div>
-    </div>
-    <div class="card" data-cat="noticias windows" onclick="abrir('a6')">
-      <div><div class="card-top"><span class="tag">Protocolos</span><span class="sev">Seguridad</span></div><h3>SMB sobre QUIC (UDP 443) como reemplazo de túneles VPN</h3><p>El cifrado TLS 1.3 sobre QUIC permite acceso seguro a carpetas sin exponer el puerto TCP 445.</p></div>
-      <div class="card-foot"><span>Windows Server</span><span>Ver detalles →</span></div>
-    </div>
-  </div>
-  <h2 id="tutoriales" class="tut">Runbooks & Guías de Implementación</h2>
-  <div class="grid">
-    <div class="card tut-card" data-cat="windows" onclick="abrir('t1')">
-      <div><div class="card-top"><span class="tag">Runbook • Windows</span><span class="sev">PowerShell</span></div><h3>Despliegue automatizado de Active Directory y DNS</h3><p>Validación de IP estática, instalación de binarios AD DS y promoción de bosque corporativo.</p></div>
-      <div class="card-foot"><span>Active Directory</span><span>Abrir comandos →</span></div>
-    </div>
-    <div class="card tut-card" data-cat="linux" onclick="abrir('t2')">
-      <div><div class="card-top"><span class="tag">Runbook • Linux</span><span class="sev">Sysctl & SSH</span></div><h3>Endurecimiento del Kernel (sysctl), SSH Ed25519 y UFW</h3><p>Parámetros contra SYN flood, desactivación de acceso por contraseña y bloqueo con Fail2Ban.</p></div>
-      <div class="card-foot"><span>Hardening</span><span>Abrir comandos →</span></div>
-    </div>
-    <div class="card tut-card" data-cat="redes" onclick="abrir('t3')">
-      <div><div class="card-top"><span class="tag">Runbook • Redes</span><span class="sev">802.1Q / LACP</span></div><h3>Segmentación por VLANs, enlaces Trunk y agregación LACP</h3><p>Aislamiento de planos de datos, gestión IPMI/iDRAC y redundancia hacia switches Top-of-Rack.</p></div>
-```html
+  ```html
 <script>
 const datos = {
   a1: { tag: "Seguridad Linux • Kernel TCP Stack", titulo: "CVE-2026-98432: Fallo crítico Use-After-Free en pila TCP/MPTCP", meta: "Severidad: Crítica (CVSS 9.8) | Afecta: Kernels Linux desde rama 4.4 (RHEL, Ubuntu, CoreOS)", resumen: "Condición de carrera (Use-After-Free) en la inicialización de conexiones IPv4 TCP del kernel Linux. Permite a un atacante remoto evadir KASLR y ejecutar código como root, especialmente con sockets Multipath TCP (MPTCP) activos.", puntos: ["Auditar versiones de kernel en nodos expuestos.", "Verificar sockets MPTCP en escucha.", "Aplicar parches de kernel y reiniciar."], codigo: "uname -r\nss -tlpn | grep -i mptcp\nsudo sysctl -w net.mptcp.enabled=0" },
@@ -186,3 +124,65 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); })
 </script>
 </body>
 </html>
+</style>
+</head>
+<body>
+<header>
+  <a href="#" class="logo">Server<span>Pulse</span></a>
+  <nav><a href="#noticias">Actualidad</a><a href="#tutoriales">Runbooks</a></nav>
+</header>
+<section class="hero">
+  <h1>Actualidad Técnica de Servidores, Kernel y Redes</h1>
+  <p>Análisis de arquitectura empresarial, vulnerabilidades CVE y guías de administración por Guillermo Garrido.</p>
+  <div class="controls">
+    <input type="text" id="buscador" placeholder="Buscar CVE, kernel, PCIe 6, Windows Server, VLAN...">
+    <div class="btns">
+      <button class="btn active" onclick="filtrar('all', this)">Todos</button>
+      <button class="btn" onclick="filtrar('noticias', this)">Actualidad</button>
+      <button class="btn" onclick="filtrar('linux', this)">Linux</button>
+      <button class="btn" onclick="filtrar('windows', this)">Windows Server</button>
+      <button class="btn" onclick="filtrar('redes', this)">Redes</button>
+    </div>
+  </div>
+</section>
+<main>
+  <p id="vacio" style="display:none; text-align:center; padding:25px; background:#111827; border-radius:12px;">No hay resultados.</p>
+  <h2 id="noticias">Actualidad Técnica & Arquitectura</h2>
+  <div class="grid">
+    <div class="card" data-cat="noticias linux" onclick="abrir('a1')">
+      <div><div class="card-top"><span class="tag">Seguridad Linux</span><span class="sev sev-crit">CVSS 9.8</span></div><h3>CVE-2026-98432: Fallo crítico Use-After-Free en pila TCP/MPTCP</h3><p>Vulnerabilidad en conexiones IPv4 TCP afecta distribuciones RHEL y Ubuntu con ejecución remota como root.</p></div>
+      <div class="card-foot"><span>Kernel</span><span>Ver análisis →</span></div>
+    </div>
+    <div class="card" data-cat="noticias redes" onclick="abrir('a2')">
+      <div><div class="card-top"><span class="tag">Storage & Hardware</span><span class="sev">PCIe Gen6</span></div><h3>SSDs empresariales E1.S PCIe 6.0 exigen refrigeración líquida</h3><p>El consumo de 25W por unidad flash en arreglos 1U obliga a extender placas frías a las bahías NVMe.</p></div>
+      <div class="card-foot"><span>Data Center</span><span>Ver specs →</span></div>
+    </div>
+    <div class="card" data-cat="noticias windows" onclick="abrir('a3')">
+      <div><div class="card-top"><span class="tag">Windows Server</span><span class="sev">Ciclo de Vida</span></div><h3>Fin de soporte estándar de Windows Server 2022 y salto a 2025</h3><p>Evaluación de rutas de migración, licenciamiento por núcleo y adopción de Hotpatching sin reinicio.</p></div>
+      <div class="card-foot"><span>Microsoft</span><span>Ver comparativa →</span></div>
+    </div>
+    <div class="card" data-cat="noticias redes" onclick="abrir('a4')">
+      <div><div class="card-top"><span class="tag">Redes Troncal</span><span class="sev">800GbE</span></div><h3>Ultra Ethernet (UEC 1.1) y NICs 800G desplazan enlaces propietarios</h3><p>El transporte UET introduce packet spraying multipaso y control de congestión para clústeres.</p></div>
+      <div class="card-foot"><span>Switching</span><span>Ver arquitectura →</span></div>
+    </div>
+    <div class="card" data-cat="noticias linux" onclick="abrir('a5')">
+      <div><div class="card-top"><span class="tag">Virtualización</span><span class="sev">Linux HCI</span></div><h3>Clústeres KVM/Proxmox con almacenamiento distribuido Ceph NVMe</h3><p>Arquitecturas hiperconvergentes open source reducen latencia usando redes dedicadas de 100GbE.</p></div>
+      <div class="card-foot"><span>Hypervisor</span><span>Ver arquitectura →</span></div>
+    </div>
+    <div class="card" data-cat="noticias windows" onclick="abrir('a6')">
+      <div><div class="card-top"><span class="tag">Protocolos</span><span class="sev">Seguridad</span></div><h3>SMB sobre QUIC (UDP 443) como reemplazo de túneles VPN</h3><p>El cifrado TLS 1.3 sobre QUIC permite acceso seguro a carpetas sin exponer el puerto TCP 445.</p></div>
+      <div class="card-foot"><span>Windows Server</span><span>Ver detalles →</span></div>
+    </div>
+  </div>
+  <h2 id="tutoriales" class="tut">Runbooks & Guías de Implementación</h2>
+  <div class="grid">
+    <div class="card tut-card" data-cat="windows" onclick="abrir('t1')">
+      <div><div class="card-top"><span class="tag">Runbook • Windows</span><span class="sev">PowerShell</span></div><h3>Despliegue automatizado de Active Directory y DNS</h3><p>Validación de IP estática, instalación de binarios AD DS y promoción de bosque corporativo.</p></div>
+      <div class="card-foot"><span>Active Directory</span><span>Abrir comandos →</span></div>
+    </div>
+    <div class="card tut-card" data-cat="linux" onclick="abrir('t2')">
+      <div><div class="card-top"><span class="tag">Runbook • Linux</span><span class="sev">Sysctl & SSH</span></div><h3>Endurecimiento del Kernel (sysctl), SSH Ed25519 y UFW</h3><p>Parámetros contra SYN flood, desactivación de acceso por contraseña y bloqueo con Fail2Ban.</p></div>
+      <div class="card-foot"><span>Hardening</span><span>Abrir comandos →</span></div>
+    </div>
+    <div class="card tut-card" data-cat="redes" onclick="abrir('t3')">
+      <div><div class="card-top"><span class="tag">Runbook • Redes</span><span class="sev">802.1Q / LACP</span></div><h3>Segmentación por VLANs, enlaces Trunk y agregación LACP</h3><p>Aislamiento de planos de datos, gestión IPMI/iDRAC y redundancia hacia switches Top-of-Rack.</p></div>
