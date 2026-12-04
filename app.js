@@ -37,4 +37,113 @@ categorias.forEach((c, idx) => {
   };
   filtrosBox.appendChild(btn);
 });
+document.getElementById("buscador").addEventListener("input", render);
+
+function render() {
+  const q = document.getElementById("buscador").value.toLowerCase();
+  const cont = document.getElementById("contenedor");
+  cont.innerHTML = "";
+
+  const secciones = [
+    { id: "noticias", titulo: "Actualidad Técnica & Arquitectura", clase: "" },
+    { id: "contenedores", titulo: "Contenedores & Kubernetes", clase: "cnt" },
+    { id: "tutoriales", titulo: "Runbooks & Guías de Implementación", clase: "tut" }
+  ];
+
+  let totalVisibles = 0;
+
+  secciones.forEach(sec => {
+    const items = articulos.filter(a => a.sec === sec.id && (catActual === "all" || a.cat.includes(catActual)) && (a.titulo + a.desc + a.tag).toLowerCase().includes(q));
+    if (items.length === 0) return;
+    totalVisibles += items.length;
+
+    const h2 = document.createElement("h2");
+    h2.className = sec.clase;
+    h2.textContent = sec.titulo;
+    cont.appendChild(h2);
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+
+    items.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card" + (sec.clase ? " " + sec.clase + "-card" : "");
+      card.onclick = () => abrir(item);
+
+      const top = document.createElement("div");
+      top.className = "card-top";
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = item.tag;
+      const sev = document.createElement("span");
+      sev.className = "sev" + (item.crit ? " sev-crit" : "");
+      sev.textContent = item.sev;
+      top.append(tag, sev);
+
+      const h3 = document.createElement("h3");
+      h3.textContent = item.titulo;
+
+      const p = document.createElement("p");
+      p.textContent = item.desc;
+
+      const cuerpo = document.createElement("div");
+      cuerpo.append(top, h3, p);
+
+      const foot = document.createElement("div");
+      foot.className = "card-foot";
+      const s1 = document.createElement("span");
+      s1.textContent = item.pie;
+      const s2 = document.createElement("span");
+      s2.textContent = "Ver detalles →";
+      foot.append(s1, s2);
+
+      card.append(cuerpo, foot);
+      grid.appendChild(card);
+    });
+
+    cont.appendChild(grid);
+  });
+
+  if (totalVisibles === 0) {
+    const p = document.createElement("p");
+    p.style.cssText = "text-align:center; padding:25px; background:#111827; border-radius:12px;";
+    p.textContent = "No se encontraron artículos con ese filtro.";
+    cont.appendChild(p);
+  }
+}
+
+function abrir(item) {
+  const box = document.getElementById("contenidoModal");
+  box.innerHTML = "";
+
+  const tag = document.createElement("div"); tag.className = "tag"; tag.textContent = item.tag;
+  const h2 = document.createElement("h2"); h2.textContent = item.titulo;
+  const meta = document.createElement("div"); meta.className = "meta"; meta.textContent = item.meta;
+  const h4Res = document.createElement("h4"); h4Res.textContent = "Análisis Técnico";
+  const p = document.createElement("p"); p.textContent = item.resumen;
+  const h4Pts = document.createElement("h4"); h4Pts.textContent = "Puntos Clave en Producción";
+  const ul = document.createElement("ul");
+  item.puntos.forEach(pt => { const li = document.createElement("li"); li.textContent = pt; ul.appendChild(li); });
+  const h4Cmd = document.createElement("h4"); h4Cmd.textContent = "Comandos / Configuración";
+
+  const wrap = document.createElement("div"); wrap.className = "code-wrap";
+  const pre = document.createElement("pre"); pre.textContent = item.codigo;
+  const btnCopy = document.createElement("button"); btnCopy.className = "copy-btn"; btnCopy.textContent = "Copiar";
+  btnCopy.onclick = () => {
+    navigator.clipboard.writeText(item.codigo);
+    btnCopy.textContent = "¡Copiado!";
+    setTimeout(() => { btnCopy.textContent = "Copiar"; }, 2000);
+  };
+  wrap.append(btnCopy, pre);
+
+  box.append(tag, h2, meta, h4Res, p, h4Pts, ul, h4Cmd, wrap);
+  document.getElementById("modal").style.display = "flex";
+}
+
+const modal = document.getElementById("modal");
+document.getElementById("btnCerrar").onclick = () => { modal.style.display = "none"; };
+modal.onclick = e => { if (e.target === modal) modal.style.display = "none"; };
+document.addEventListener("keydown", e => { if (e.key === "Escape") modal.style.display = "none"; });
+
+render();
 
